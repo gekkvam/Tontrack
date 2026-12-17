@@ -941,9 +941,9 @@ export default function TontrackDashboard() {
   const recordsRef = useRef<Record<string, RecordPayload>>({});
   const metaRef = useRef<Record<string, MetaPayload>>({});
 
-  // Default: form otomatis membuka tanggal hari ini
-  const [dateFrom, setDateFrom] = useState<string>(() => formatDateISO(new Date()));
-  const [dateTo, setDateTo] = useState<string>(() => formatDateISO(new Date()));
+  // Default: kosong saat prerender, lalu diisi tanggal hari ini di browser
+  const [dateFrom, setDateFrom] = useState<string>("");
+  const [dateTo, setDateTo] = useState<string>("");
 
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
@@ -956,7 +956,14 @@ export default function TontrackDashboard() {
   const [signModalTarget, setSignModalTarget] = useState<"supervisor" | "inspector" | null>(null);
 
   const [archiveOpen, setArchiveOpen] = useState<boolean>(false);
-  const [archiveDate, setArchiveDate] = useState<string>(() => formatDateISO(new Date()));
+  const [archiveDate, setArchiveDate] = useState<string>("");
+
+  useEffect(() => {
+    const today = formatDateISO(new Date());
+    setDateFrom((prev) => prev || today);
+    setDateTo((prev) => prev || today);
+    setArchiveDate((prev) => prev || today);
+  }, []);
 
   const [openMenus, setOpenMenus] = useState<{
     SWITCHGEAR: boolean;
@@ -1532,11 +1539,11 @@ export default function TontrackDashboard() {
   });
 
   /* ============================================================================
-   * AUTO-FIT CETAK
-   * Tinggi baris & ukuran font dihitung dari jumlah baris tiap lembar, sehingga
-   * semua checklist pas 1 halaman A4 (tidak terlalu kecil, tidak terlalu besar).
-   * Angka px di bawah = perkiraan tinggi tiap bagian form saat dicetak.
-   * ========================================================================== */
+- AUTO-FIT CETAK
+- Tinggi baris & ukuran font dihitung dari jumlah baris tiap lembar, sehingga
+- semua checklist pas 1 halaman A4 (tidak terlalu kecil, tidak terlalu besar).
+- Angka px di bawah = perkiraan tinggi tiap bagian form saat dicetak.
+- ========================================================================== */
   const printFit = (() => {
     const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
     const landscape = grp.type === "THERMOVISI";
