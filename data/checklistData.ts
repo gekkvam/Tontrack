@@ -2,6 +2,7 @@ export interface GensetItem {
   no: string;
   key?: string;
   item: string;
+  standard?: string;
   mode: "CHK" | "VAL";
   rowSpanNo?: number;
   isSectionHeader?: boolean;
@@ -17,6 +18,7 @@ export interface ThermovisiPoint {
   id: string;
   label: string;
   subLabel?: string;
+  std?: string;
 }
 
 export interface SheetConfig {
