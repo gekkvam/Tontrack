@@ -48,114 +48,57 @@
   }
 }
 
-/* --- OVERRIDE TEMA MINIMALIS 3 WARNA (DONEZO) --- */
+
+/* --- TEMA MONOKROM HIJAU BEDA TONE --- */
 :root {
-  --donezo-bg: #F7F8F7;
-  --donezo-surface: #FFFFFF;
-  --donezo-primary: #166534;
-  --donezo-primary-dark: #14532D;
-  --donezo-primary-soft: #ECFDF3;
-  --donezo-border: #E5E7EB;
-  --donezo-text: #1F2937;
-  --donezo-muted: #6B7280;
+  --tone-1: #14532D; /* Hijau paling tua */
+  --tone-2: #166534; /* Hijau tua */
+  --tone-3: #15803D; /* Hijau sedang */
+  --tone-4: #16A34A; /* Hijau terang/sage */
+  --tone-soft: #ECFDF3; /* Hijau sangat lembut untuk badge */
+  --tone-border: #BBF7D0;
 }
 
 body {
-  background-color: var(--donezo-bg) !important;
-  color: var(--donezo-text) !important;
+  background-color: #F7F8F7 !important;
+  color: #1F2937 !important;
 }
 
-/* 1. Header & Sidebar jadi Putih Bersih */
-header, nav, aside,
-aside div[class*="bg-[#"],
-aside div[class*="bg-gray-9"],
-aside div[class*="bg-slate-9"],
-aside div[class*="bg-black"],
-aside div[class*="bg-zinc-9"] {
+/* Header & Sidebar putih bersih */
+header, nav, aside {
   background-color: #FFFFFF !important;
   color: #1F2937 !important;
   border-color: #E5E7EB !important;
 }
 
-/* Pastikan teks di sidebar tetap gelap dan terbaca jelas */
-aside a, aside button, aside span, aside p, aside div {
-  color: #1F2937 !important;
-}
-
-/* 2. Paksa SEMUA warna-warni (biru, ungu, kuning, merah, oranye) jadi Hijau Forest atau Putih */
-[class*="bg-blue-"],
-[class*="bg-indigo-"],
-[class*="bg-purple-"],
-[class*="bg-violet-"],
-[class*="bg-sky-"],
-[class*="bg-cyan-"],
-[class*="bg-emerald-"],
-[class*="bg-green-"] {
-  background-color: #166534 !important;
-  color: #FFFFFF !important;
-  border-color: #14532D !important;
-}
-
-[class*="bg-yellow-"],
-[class*="bg-amber-"],
-[class*="bg-orange-"],
-[class*="bg-red-"],
-[class*="bg-rose-"],
-[class*="bg-pink-"] {
-  background-color: #FFFFFF !important;
-  color: #1F2937 !important;
-  border: 1px solid #E5E7EB !important;
-}
-
-/* Warna tombol Logout & Badge tetap rapi (Putih ber-border atau Hijau) */
-aside button[class*="bg-red-"],
-button[class*="bg-red-"] {
-  background-color: #166534 !important;
-  color: #FFFFFF !important;
-  border: none !important;
-}
-
-/* Hover lembut */
-[class*="hover:bg-blue-"]:hover,
-[class*="hover:bg-purple-"]:hover,
-[class*="hover:bg-red-"]:hover,
-[class*="hover:bg-green-"]:hover {
+/* Override warna tombol & kartu termasuk warna HEX Tailwind */
+[class*="bg-blue-"], [class*="bg-[#007"], [class*="bg-[#0d6"], [class*="bg-[#256"], [class*="bg-[#3b8"] {
   background-color: #14532D !important;
   color: #FFFFFF !important;
 }
-
-/* Teks warna-warni dinormalkan ke Hijau Forest / Abu Gelap */
-[class*="text-blue-"],
-[class*="text-purple-"],
-[class*="text-indigo-"],
-[class*="text-green-"],
-[class*="text-emerald-"] {
-  color: #166534 !important;
+[class*="bg-yellow-"], [class*="bg-amber-"], [class*="bg-[#ffc"], [class*="bg-[#f59"], [class*="bg-[#eab"] {
+  background-color: #166534 !important;
+  color: #FFFFFF !important;
 }
-
-[class*="text-red-"],
-[class*="text-yellow-"],
-[class*="text-amber-"],
-[class*="text-orange-"] {
-  color: #1F2937 !important;
+[class*="bg-green-"], [class*="bg-emerald-"], [class*="bg-[#198"], [class*="bg-[#16a"], [class*="bg-[#00a"] {
+  background-color: #15803D !important;
+  color: #FFFFFF !important;
 }
-
-/* Pastikan teks di dalam tombol/kartu hijau tetap putih */
-[class*="bg-blue-"] *,
-[class*="bg-indigo-"] *,
-[class*="bg-purple-"] *,
-[class*="bg-green-"] *,
-[class*="bg-emerald-"] *,
-button[class*="bg-red-"] * {
+[class*="bg-red-"], [class*="bg-rose-"], [class*="bg-[#dc3"], [class*="bg-[#dd4"], [class*="bg-[#ef4"] {
+  background-color: #16A34A !important;
   color: #FFFFFF !important;
 }
 
-/* Hilangkan latar soft warna-warni */
-[class*="bg-blue-50"],
-[class*="bg-purple-50"],
-[class*="bg-indigo-50"],
-[class*="bg-yellow-50"],
-[class*="bg-red-50"] {
+/* Kembalikan badge judul agar teksnya terbaca jelas (hijau muda + teks hijau tua) */
+span[class*="bg-purple-"], span[class*="bg-blue-"], span[class*="bg-indigo-"],
+div[class*="bg-blue-50"], div[class*="bg-purple-50"] {
   background-color: #ECFDF3 !important;
-  color: #166534 !important;
+  color: #14532D !important;
+  border: 1px solid #BBF7D0 !important;
+}
+
+/* Pastikan teks di dalam tombol/kartu hijau tetap putih */
+button[class*="bg-blue-"] *, button[class*="bg-red-"] *, button[class*="bg-green-"] *,
+[class*="bg-blue-6"] *, [class*="bg-yellow-"] *, [class*="bg-amber-"] *, [class*="bg-red-6"] * {
+  color: #FFFFFF !important;
 }
