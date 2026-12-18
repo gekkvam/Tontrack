@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { supabase } from "../lib/supabase";
 import { PDF_GROUPS, SheetConfig } from "../data/checklistData";
+import { REGU_ACCOUNTS, AUTH_STORAGE_KEY, UserAccount } from "../lib/auth";
 
 /* ============================================================================
 - DATA PERSIS 6 FILE PDF INSPEKSI BULANAN TRAFO & HVSG 70 KV (NOVEMBER 2026)
@@ -1059,6 +1060,13 @@ export default function TontrackDashboard() {
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
+  // State Login Tiap Regu
+  const [currentUser, setCurrentUser] = useState<UserAccount | null>(null);
+  const [authChecked, setAuthChecked] = useState<boolean>(false);
+  const [loginUsername, setLoginUsername] = useState<string>("");
+  const [loginPassword, setLoginPassword] = useState<string>("");
+  const [loginError, setLoginError] = useState<string>("");
+
   // Ref yang selalu menyimpan data terbaru, supaya penyimpanan ke Supabase
   // tidak bergantung pada updater setState (yang tidak dijamin sinkron).
   const recordsRef = useRef<Record<string, RecordPayload>>({});
@@ -1101,6 +1109,89 @@ export default function TontrackDashboard() {
   });
 
   const [trafoTab, setTrafoTab] = useState<"BULANAN" | "MINGGUAN" | null>("BULANAN");
+
+  // Cek sesi login tersimpan di browser
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(AUTH_STORAGE_KEY);
+      if (saved) {
+        const parsed: UserAccount = JSON.parse(saved);
+        setCurrentUser(parsed);
+        if (parsed.role === "SWITCHGEAR") {
+          setOpenMenus({ SWITCHGEAR: true, TRANSMISI: false, INSTALASI: false, TRAFO: false });
+          const first = Object.values(ALL_GROUPS).find((g: any) => g.regu === "SWITCHGEAR");
+          if (first) setActiveGroup(first.id);
+        } else if (parsed.role === "TRANSMISI") {
+          setOpenMenus({ SWITCHGEAR: false, TRANSMISI: true, INSTALASI: false, TRAFO: false });
+          const first = Object.values(ALL_GROUPS).find(
+            (g: any) => g.regu === "TRANSMISI" && g.type !== "THERMOVISI"
+          );
+          if (first) setActiveGroup(first.id);
+        } else if (parsed.role === "INSTALASI") {
+          setOpenMenus({ SWITCHGEAR: false, TRANSMISI: false, INSTALASI: true, TRAFO: false });
+          const first = Object.values(ALL_GROUPS).find((g: any) => g.regu === "INSTALASI");
+          if (first) setActiveGroup(first.id);
+        } else if (parsed.role === "TRAFO") {
+          setOpenMenus({ SWITCHGEAR: false, TRANSMISI: false, INSTALASI: false, TRAFO: true });
+          setTrafoTab("BULANAN");
+          setActiveGroup("tb_panel_proteksi");
+        }
+      }
+    } catch {
+      // abaikan error parse
+    } finally {
+      setAuthChecked(true);
+    }
+  }, []);
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    const found = REGU_ACCOUNTS.find(
+      (acc) =>
+        acc.username.toLowerCase() === loginUsername.trim().toLowerCase() &&
+        acc.password === loginPassword
+    );
+    if (!found) {
+      setLoginError("Username atau password salah!");
+      return;
+    }
+    setLoginError("");
+    setCurrentUser(found);
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(found));
+
+    // Arahkan langsung ke menu regu masing-masing
+    if (found.role === "SWITCHGEAR") {
+      setOpenMenus({ SWITCHGEAR: true, TRANSMISI: false, INSTALASI: false, TRAFO: false });
+      const first = Object.values(ALL_GROUPS).find((g: any) => g.regu === "SWITCHGEAR");
+      if (first) setActiveGroup(first.id);
+    } else if (found.role === "TRANSMISI") {
+      setOpenMenus({ SWITCHGEAR: false, TRANSMISI: true, INSTALASI: false, TRAFO: false });
+      const first = Object.values(ALL_GROUPS).find(
+        (g: any) => g.regu === "TRANSMISI" && g.type !== "THERMOVISI"
+      );
+      if (first) setActiveGroup(first.id);
+    } else if (found.role === "INSTALASI") {
+      setOpenMenus({ SWITCHGEAR: false, TRANSMISI: false, INSTALASI: true, TRAFO: false });
+      const first = Object.values(ALL_GROUPS).find((g: any) => g.regu === "INSTALASI");
+      if (first) setActiveGroup(first.id);
+    } else if (found.role === "TRAFO") {
+      setOpenMenus({ SWITCHGEAR: false, TRANSMISI: false, INSTALASI: false, TRAFO: true });
+      setTrafoTab("BULANAN");
+      setActiveGroup("tb_panel_proteksi");
+    }
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+    setCurrentUser(null);
+    setLoginUsername("");
+    setLoginPassword("");
+    setLoginError("");
+    setMobileMenuOpen(false);
+  };
+
+  const canAccessRegu = (regu: "SWITCHGEAR" | "TRANSMISI" | "INSTALASI" | "TRAFO") =>
+    !currentUser || currentUser.role === "ADMIN" || currentUser.role === regu;
 
   const toggleReguMenu = (key: "SWITCHGEAR" | "TRANSMISI" | "INSTALASI" | "TRAFO") => {
     const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
@@ -3080,6 +3171,69 @@ export default function TontrackDashboard() {
     );
   };
 
+  // Tampilan loading saat mengecek sesi login
+  if (!authChecked) {
+    return (
+      <div className="min-h-screen bg-[#f1f3f6] flex items-center justify-center text-sm text-gray-600">
+        Memuat sesi...
+      </div>
+    );
+  }
+
+  // Halaman Login Tiap Regu
+  if (!currentUser) {
+    return (
+      <div className="min-h-screen bg-[#212529] flex items-center justify-center p-4">
+        <div className="bg-white rounded-xl shadow-2xl w-full max-w-sm overflow-hidden border border-gray-200">
+          <div className="bg-[#181b1f] text-white p-6 text-center">
+            <img
+              src="/logo-tonasa.jpg"
+              alt="Logo PT Semen Tonasa"
+              className="w-16 h-16 rounded-full bg-white object-contain p-1 mx-auto mb-3"
+            />
+            <h1 className="font-bold text-lg">Tontrack Dashboard</h1>
+            <p className="text-xs text-gray-400 mt-1">Login sesuai Regu masing-masing</p>
+          </div>
+          <form onSubmit={handleLogin} className="p-6 space-y-4">
+            {loginError && (
+              <div className="bg-red-50 border border-red-300 text-red-700 text-xs px-3 py-2 rounded font-semibold">
+                {loginError}
+              </div>
+            )}
+            <div>
+              <label className="block text-xs font-bold text-gray-700 mb-1">Username</label>
+              <input
+                type="text"
+                value={loginUsername}
+                onChange={(e) => setLoginUsername(e.target.value)}
+                placeholder="misal: switchgear / transmisi / instalasi / trafo"
+                required
+                className="w-full border border-gray-300 rounded px-3 py-2 text-sm text-black outline-none focus:border-blue-600"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-gray-700 mb-1">Password</label>
+              <input
+                type="password"
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                placeholder="Masukkan password"
+                required
+                className="w-full border border-gray-300 rounded px-3 py-2 text-sm text-black outline-none focus:border-blue-600"
+              />
+            </div>
+            <button
+              type="submit"
+              className="w-full bg-[#0d6efd] hover:bg-blue-700 text-white font-bold py-2.5 rounded text-sm cursor-pointer transition"
+            >
+              Masuk Dashboard
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#f1f3f6] text-[#212529] font-sans print:bg-white">
       <style jsx global>{`
@@ -3370,7 +3524,7 @@ export default function TontrackDashboard() {
           <span className="bg-[#0d6efd] px-3 py-1.5 rounded-r text-xs">&#128269;</span>
         </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <span
             className={`text-[10px] sm:text-[11px] px-2 py-1 rounded border whitespace-nowrap ${
               syncStatus.includes("Offline") || syncStatus.includes("Gagal")
@@ -3383,16 +3537,24 @@ export default function TontrackDashboard() {
           <button
             type="button"
             onClick={() => setArchiveOpen(true)}
-            className="bg-[#0d6efd] hover:bg-blue-700 text-white font-bold text-[11px] sm:text-xs px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded cursor-pointer whitespace-nowrap"
+            className="bg-[#0d6efd] hover:bg-blue-700 text-white font-bold text-[11px] sm:text-xs px-2.5 sm:px-3 py-1.5 sm:py-2 rounded cursor-pointer whitespace-nowrap"
           >
             &#128194; Arsip
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="bg-[#dc3545] hover:bg-red-700 text-white font-bold text-[11px] sm:text-xs px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded cursor-pointer whitespace-nowrap"
+            className="bg-[#dc3545] hover:bg-red-700 text-white font-bold text-[11px] sm:text-xs px-2.5 sm:px-3 py-1.5 sm:py-2 rounded cursor-pointer whitespace-nowrap"
           >
             &#128424; <span className="hidden sm:inline">Cetak / Simpan </span>PDF
+          </button>
+          <button
+            type="button"
+            onClick={handleLogout}
+            title={`Logout (${currentUser.name})`}
+            className="bg-gray-700 hover:bg-gray-600 text-white font-semibold text-[11px] sm:text-xs px-2.5 sm:px-3 py-1.5 sm:py-2 rounded cursor-pointer whitespace-nowrap"
+          >
+            Keluar
           </button>
         </div>
       </header>
@@ -3415,295 +3577,311 @@ export default function TontrackDashboard() {
             ${sidebarOpen ? "md:w-72" : "md:w-16 md:items-center"}
           `}
         >
-          <button
-            type="button"
-            onClick={() => toggleReguMenu("SWITCHGEAR")}
-            title="REGU SWITCHGEAR 6,3 kV"
-            className={`w-full py-2.5 text-xs flex items-center cursor-pointer transition ${
-              mobileMenuOpen ? "px-4 justify-between" : "justify-center px-0"
-            } ${sidebarOpen ? "md:px-4 md:justify-between" : "md:justify-center md:px-0"} ${
-              grp.regu === "SWITCHGEAR"
-                ? "bg-blue-600/30 border-l-4 border-[#0d6efd] text-amber-300 font-bold"
-                : "hover:bg-white/5 text-amber-400 font-bold"
-            }`}
-          >
-            <span
-              className={`text-lg ${mobileMenuOpen ? "hidden" : "inline"} ${
-                sidebarOpen ? "md:hidden" : "md:inline"
-              }`}
-            >
-              ⚡
-            </span>
-
-            <span
-              className={`items-center justify-between w-full ${
-                mobileMenuOpen ? "flex" : "hidden"
-              } ${sidebarOpen ? "md:flex" : "md:hidden"}`}
-            >
-              <span className="flex items-center gap-2 tracking-wide text-left">
-                <span>⚡</span>
-                <span>REGU SWITCHGEAR 6,3 kV</span>
-              </span>
-              <span className="text-[10px] text-amber-300">{openMenus.SWITCHGEAR ? "▼" : "▶"}</span>
-            </span>
-          </button>
-
-          {openMenus.SWITCHGEAR && (
-            <div
-              className={`bg-[#181b1f] border-l-2 border-amber-400/50 ml-4 my-1 py-1 ${
-                mobileMenuOpen ? "block" : "hidden"
-              } ${sidebarOpen ? "md:block" : "md:hidden"}`}
-            >
-              {switchgearGroups.map((item, idx) => (
-                <button
-                  key={item.id}
-                  onClick={() => pickChecklistMobileSafe(item.id)}
-                  className={`w-full text-left px-3 py-2 md:py-1.5 text-xs flex items-center gap-2 cursor-pointer transition ${
-                    activeGroup === item.id
-                      ? "bg-blue-600/35 border-l-2 border-blue-300 text-white font-bold"
-                      : "text-gray-300 hover:bg-white/5"
-                  }`}
-                >
-                  <span>{idx === 0 ? "⚙" : "⚡"}</span>
-                  <span>{item.menuTitle}</span>
-                </button>
-              ))}
-            </div>
-          )}
-
-          <button
-            type="button"
-            onClick={() => toggleReguMenu("TRANSMISI")}
-            title="REGU TRANSMISI (70 kV & 22 kV)"
-            className={`w-full py-2.5 text-xs flex items-center cursor-pointer transition mt-1 ${
-              mobileMenuOpen ? "px-4 justify-between" : "justify-center px-0"
-            } ${sidebarOpen ? "md:px-4 md:justify-between" : "md:justify-center md:px-0"} ${
-              grp.regu === "TRANSMISI"
-                ? "bg-cyan-600/30 border-l-4 border-cyan-400 text-cyan-300 font-bold"
-                : "hover:bg-white/5 text-cyan-400 font-bold"
-            }`}
-          >
-            <span
-              className={`text-lg ${mobileMenuOpen ? "hidden" : "inline"} ${
-                sidebarOpen ? "md:hidden" : "md:inline"
-              }`}
-            >
-              🗼
-            </span>
-
-            <span
-              className={`items-center justify-between w-full ${
-                mobileMenuOpen ? "flex" : "hidden"
-              } ${sidebarOpen ? "md:flex" : "md:hidden"}`}
-            >
-              <span className="flex items-center gap-2 tracking-wide text-left">
-                <span>🗼</span>
-                <span>REGU TRANSMISI (70 kV &amp; 22 kV)</span>
-              </span>
-              <span className="text-[10px] text-cyan-300">{openMenus.TRANSMISI ? "▼" : "▶"}</span>
-            </span>
-          </button>
-
-          {openMenus.TRANSMISI && (
-            <div
-              className={`bg-[#181b1f] border-l-2 border-cyan-500/50 ml-4 my-1 py-1 ${
-                mobileMenuOpen ? "block" : "hidden"
-              } ${sidebarOpen ? "md:block" : "md:hidden"}`}
-            >
-              {transmisiGroups.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => pickChecklistMobileSafe(item.id)}
-                  className={`w-full text-left px-3 py-2 md:py-1.5 text-xs flex items-center gap-2 cursor-pointer transition ${
-                    activeGroup === item.id
-                      ? "bg-cyan-600/35 border-l-2 border-cyan-300 text-white font-bold"
-                      : "text-gray-300 hover:bg-white/5"
-                  }`}
-                >
-                  <span>{item.id === "trans_plts_t5" ? "☀" : "🗼"}</span>
-                  <span>{item.menuTitle}</span>
-                </button>
-              ))}
-            </div>
-          )}
-
-          <button
-            type="button"
-            onClick={() => toggleReguMenu("INSTALASI")}
-            title="REGU INSTALASI (380 V & LPJ)"
-            className={`w-full py-2.5 text-xs flex items-center cursor-pointer transition mt-1 ${
-              mobileMenuOpen ? "px-4 justify-between" : "justify-center px-0"
-            } ${sidebarOpen ? "md:px-4 md:justify-between" : "md:justify-center md:px-0"} ${
-              grp.regu === "INSTALASI"
-                ? "bg-emerald-600/30 border-l-4 border-emerald-400 text-emerald-300 font-bold"
-                : "hover:bg-white/5 text-emerald-400 font-bold"
-            }`}
-          >
-            <span
-              className={`text-lg ${mobileMenuOpen ? "hidden" : "inline"} ${
-                sidebarOpen ? "md:hidden" : "md:inline"
-              }`}
-            >
-              🧰
-            </span>
-
-            <span
-              className={`items-center justify-between w-full ${
-                mobileMenuOpen ? "flex" : "hidden"
-              } ${sidebarOpen ? "md:flex" : "md:hidden"}`}
-            >
-              <span className="flex items-center gap-2 tracking-wide text-left">
-                <span>🧰</span>
-                <span>REGU INSTALASI (380 V &amp; LPJ)</span>
-              </span>
-              <span className="text-[10px] text-emerald-300">{openMenus.INSTALASI ? "▼" : "▶"}</span>
-            </span>
-          </button>
-
-          {openMenus.INSTALASI && (
-            <div
-              className={`bg-[#181b1f] border-l-2 border-emerald-500/50 ml-4 my-1 py-1 ${
-                mobileMenuOpen ? "block" : "hidden"
-              } ${sidebarOpen ? "md:block" : "md:hidden"}`}
-            >
-              {instalasiGroups.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => pickChecklistMobileSafe(item.id)}
-                  className={`w-full text-left px-3 py-2 md:py-1.5 text-xs flex items-center gap-2 cursor-pointer transition ${
-                    activeGroup === item.id
-                      ? "bg-emerald-600/35 border-l-2 border-emerald-300 text-white font-bold"
-                      : "text-gray-300 hover:bg-white/5"
-                  }`}
-                >
-                  <span>{item.id === "inst_lpj" ? "💡" : "🧰"}</span>
-                  <span>{item.menuTitle}</span>
-                </button>
-              ))}
-            </div>
-          )}
-
-          <button
-            type="button"
-            onClick={() => toggleReguMenu("TRAFO")}
-            title="REGU TRANSFORMATOR & GARDU INDUK"
-            className={`w-full py-2.5 text-xs flex items-center cursor-pointer transition mt-1 ${
-              mobileMenuOpen ? "px-4 justify-between" : "justify-center px-0"
-            } ${sidebarOpen ? "md:px-4 md:justify-between" : "md:justify-center md:px-0"} ${
-              isTrafoActive
-                ? "bg-purple-600/30 border-l-4 border-purple-400 text-purple-300 font-bold"
-                : "hover:bg-white/5 text-purple-400 font-bold"
-            }`}
-          >
-            <span
-              className={`text-lg ${mobileMenuOpen ? "hidden" : "inline"} ${
-                sidebarOpen ? "md:hidden" : "md:inline"
-              }`}
-            >
-              🔌
-            </span>
-
-            <span
-              className={`items-center justify-between w-full ${
-                mobileMenuOpen ? "flex" : "hidden"
-              } ${sidebarOpen ? "md:flex" : "md:hidden"}`}
-            >
-              <span className="flex items-center gap-2 tracking-wide text-left">
-                <span>🔌</span>
-                <span>REGU TRANSFORMATOR &amp; GI</span>
-              </span>
-              <span className="text-[10px] text-purple-300">{openMenus.TRAFO ? "▼" : "▶"}</span>
-            </span>
-          </button>
-
-          {openMenus.TRAFO && (
-            <div
-              className={`bg-[#181b1f] border-l-2 border-purple-500/50 ml-4 my-1 py-1 ${
-                mobileMenuOpen ? "block" : "hidden"
-              } ${sidebarOpen ? "md:block" : "md:hidden"}`}
-            >
+          {canAccessRegu("SWITCHGEAR") && (
+            <>
               <button
                 type="button"
-                onClick={() => {
-                  const next = trafoTab === "BULANAN" ? null : "BULANAN";
-                  setTrafoTab(next);
-                  if (next === "BULANAN" && trafoBulananGroups[0]) {
-                    setActiveGroup(trafoBulananGroups[0].id);
-                  }
-                }}
-                className={`w-full text-left px-3 py-2 md:py-1.5 text-xs flex items-center justify-between cursor-pointer transition ${
-                  trafoTab === "BULANAN"
-                    ? "text-purple-300 font-bold bg-purple-950/50"
-                    : "text-gray-300 hover:bg-white/5"
+                onClick={() => toggleReguMenu("SWITCHGEAR")}
+                title="REGU SWITCHGEAR 6,3 kV"
+                className={`w-full py-2.5 text-xs flex items-center cursor-pointer transition ${
+                  mobileMenuOpen ? "px-4 justify-between" : "justify-center px-0"
+                } ${sidebarOpen ? "md:px-4 md:justify-between" : "md:justify-center md:px-0"} ${
+                  grp.regu === "SWITCHGEAR"
+                    ? "bg-blue-600/30 border-l-4 border-[#0d6efd] text-amber-300 font-bold"
+                    : "hover:bg-white/5 text-amber-400 font-bold"
                 }`}
               >
-                <span className="flex items-center gap-2">
-                  <span>📅</span>
-                  <span>1. Checklist Bulanan</span>
+                <span
+                  className={`text-lg ${mobileMenuOpen ? "hidden" : "inline"} ${
+                    sidebarOpen ? "md:hidden" : "md:inline"
+                  }`}
+                >
+                  ⚡
                 </span>
-                <span className="text-[10px]">{trafoTab === "BULANAN" ? "▼" : "▶"}</span>
+
+                <span
+                  className={`items-center justify-between w-full ${
+                    mobileMenuOpen ? "flex" : "hidden"
+                  } ${sidebarOpen ? "md:flex" : "md:hidden"}`}
+                >
+                  <span className="flex items-center gap-2 tracking-wide text-left">
+                    <span>⚡</span>
+                    <span>REGU SWITCHGEAR 6,3 kV</span>
+                  </span>
+                  <span className="text-[10px] text-amber-300">{openMenus.SWITCHGEAR ? "▼" : "▶"}</span>
+                </span>
               </button>
 
-              {trafoTab === "BULANAN" && (
-                <div className="pl-4 py-1 space-y-0.5 border-l border-purple-400/40 ml-3">
-                  {trafoBulananGroups.map((item) => (
+              {openMenus.SWITCHGEAR && (
+                <div
+                  className={`bg-[#181b1f] border-l-2 border-amber-400/50 ml-4 my-1 py-1 ${
+                    mobileMenuOpen ? "block" : "hidden"
+                  } ${sidebarOpen ? "md:block" : "md:hidden"}`}
+                >
+                  {switchgearGroups.map((item, idx) => (
                     <button
                       key={item.id}
                       onClick={() => pickChecklistMobileSafe(item.id)}
-                      className={`w-full text-left px-2.5 py-2 md:py-1.5 text-[11px] rounded-r flex items-center gap-1.5 cursor-pointer transition ${
+                      className={`w-full text-left px-3 py-2 md:py-1.5 text-xs flex items-center gap-2 cursor-pointer transition ${
                         activeGroup === item.id
-                          ? "bg-purple-600/35 text-white font-bold border-l-2 border-purple-300"
+                          ? "bg-blue-600/35 border-l-2 border-blue-300 text-white font-bold"
                           : "text-gray-300 hover:bg-white/5"
                       }`}
                     >
-                      <span>•</span>
+                      <span>{idx === 0 ? "⚙" : "⚡"}</span>
                       <span>{item.menuTitle}</span>
                     </button>
                   ))}
                 </div>
               )}
+            </>
+          )}
 
+          {canAccessRegu("TRANSMISI") && (
+            <>
               <button
                 type="button"
-                onClick={() => {
-                  const next = trafoTab === "MINGGUAN" ? null : "MINGGUAN";
-                  setTrafoTab(next);
-                  if (next === "MINGGUAN" && trafoMingguanGroups[0]) {
-                    setActiveGroup(trafoMingguanGroups[0].id);
-                  }
-                }}
-                className={`w-full text-left px-3 py-2 md:py-1.5 text-xs flex items-center justify-between cursor-pointer transition mt-0.5 ${
-                  trafoTab === "MINGGUAN"
-                    ? "text-orange-300 font-bold bg-orange-950/50"
-                    : "text-gray-300 hover:bg-white/5"
+                onClick={() => toggleReguMenu("TRANSMISI")}
+                title="REGU TRANSMISI (70 kV & 22 kV)"
+                className={`w-full py-2.5 text-xs flex items-center cursor-pointer transition mt-1 ${
+                  mobileMenuOpen ? "px-4 justify-between" : "justify-center px-0"
+                } ${sidebarOpen ? "md:px-4 md:justify-between" : "md:justify-center md:px-0"} ${
+                  grp.regu === "TRANSMISI"
+                    ? "bg-cyan-600/30 border-l-4 border-cyan-400 text-cyan-300 font-bold"
+                    : "hover:bg-white/5 text-cyan-400 font-bold"
                 }`}
               >
-                <span className="flex items-center gap-2">
-                  <span>📆</span>
-                  <span>2. Checklist Mingguan</span>
+                <span
+                  className={`text-lg ${mobileMenuOpen ? "hidden" : "inline"} ${
+                    sidebarOpen ? "md:hidden" : "md:inline"
+                  }`}
+                >
+                  🗼
                 </span>
-                <span className="text-[10px]">{trafoTab === "MINGGUAN" ? "▼" : "▶"}</span>
+
+                <span
+                  className={`items-center justify-between w-full ${
+                    mobileMenuOpen ? "flex" : "hidden"
+                  } ${sidebarOpen ? "md:flex" : "md:hidden"}`}
+                >
+                  <span className="flex items-center gap-2 tracking-wide text-left">
+                    <span>🗼</span>
+                    <span>REGU TRANSMISI (70 kV &amp; 22 kV)</span>
+                  </span>
+                  <span className="text-[10px] text-cyan-300">{openMenus.TRANSMISI ? "▼" : "▶"}</span>
+                </span>
               </button>
 
-              {trafoTab === "MINGGUAN" && (
-                <div className="pl-4 py-1 space-y-0.5 border-l border-orange-400/40 ml-3">
-                  {trafoMingguanGroups.map((item) => (
+              {openMenus.TRANSMISI && (
+                <div
+                  className={`bg-[#181b1f] border-l-2 border-cyan-500/50 ml-4 my-1 py-1 ${
+                    mobileMenuOpen ? "block" : "hidden"
+                  } ${sidebarOpen ? "md:block" : "md:hidden"}`}
+                >
+                  {transmisiGroups.map((item) => (
                     <button
                       key={item.id}
                       onClick={() => pickChecklistMobileSafe(item.id)}
-                      className={`w-full text-left px-2.5 py-2 md:py-1.5 text-[11px] rounded-r flex items-center gap-1.5 cursor-pointer transition ${
+                      className={`w-full text-left px-3 py-2 md:py-1.5 text-xs flex items-center gap-2 cursor-pointer transition ${
                         activeGroup === item.id
-                          ? "bg-orange-600/35 text-white font-bold border-l-2 border-orange-300"
+                          ? "bg-cyan-600/35 border-l-2 border-cyan-300 text-white font-bold"
                           : "text-gray-300 hover:bg-white/5"
                       }`}
                     >
-                      <span>•</span>
+                      <span>{item.id === "trans_plts_t5" ? "☀" : "🗼"}</span>
                       <span>{item.menuTitle}</span>
                     </button>
                   ))}
                 </div>
               )}
-            </div>
+            </>
+          )}
+
+          {canAccessRegu("INSTALASI") && (
+            <>
+              <button
+                type="button"
+                onClick={() => toggleReguMenu("INSTALASI")}
+                title="REGU INSTALASI (380 V & LPJ)"
+                className={`w-full py-2.5 text-xs flex items-center cursor-pointer transition mt-1 ${
+                  mobileMenuOpen ? "px-4 justify-between" : "justify-center px-0"
+                } ${sidebarOpen ? "md:px-4 md:justify-between" : "md:justify-center md:px-0"} ${
+                  grp.regu === "INSTALASI"
+                    ? "bg-emerald-600/30 border-l-4 border-emerald-400 text-emerald-300 font-bold"
+                    : "hover:bg-white/5 text-emerald-400 font-bold"
+                }`}
+              >
+                <span
+                  className={`text-lg ${mobileMenuOpen ? "hidden" : "inline"} ${
+                    sidebarOpen ? "md:hidden" : "md:inline"
+                  }`}
+                >
+                  🧰
+                </span>
+
+                <span
+                  className={`items-center justify-between w-full ${
+                    mobileMenuOpen ? "flex" : "hidden"
+                  } ${sidebarOpen ? "md:flex" : "md:hidden"}`}
+                >
+                  <span className="flex items-center gap-2 tracking-wide text-left">
+                    <span>🧰</span>
+                    <span>REGU INSTALASI (380 V &amp; LPJ)</span>
+                  </span>
+                  <span className="text-[10px] text-emerald-300">{openMenus.INSTALASI ? "▼" : "▶"}</span>
+                </span>
+              </button>
+
+              {openMenus.INSTALASI && (
+                <div
+                  className={`bg-[#181b1f] border-l-2 border-emerald-500/50 ml-4 my-1 py-1 ${
+                    mobileMenuOpen ? "block" : "hidden"
+                  } ${sidebarOpen ? "md:block" : "md:hidden"}`}
+                >
+                  {instalasiGroups.map((item) => (
+                    <button
+                      key={item.id}
+                      onClick={() => pickChecklistMobileSafe(item.id)}
+                      className={`w-full text-left px-3 py-2 md:py-1.5 text-xs flex items-center gap-2 cursor-pointer transition ${
+                        activeGroup === item.id
+                          ? "bg-emerald-600/35 border-l-2 border-emerald-300 text-white font-bold"
+                          : "text-gray-300 hover:bg-white/5"
+                      }`}
+                    >
+                      <span>{item.id === "inst_lpj" ? "💡" : "🧰"}</span>
+                      <span>{item.menuTitle}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+
+          {canAccessRegu("TRAFO") && (
+            <>
+              <button
+                type="button"
+                onClick={() => toggleReguMenu("TRAFO")}
+                title="REGU TRANSFORMATOR & GARDU INDUK"
+                className={`w-full py-2.5 text-xs flex items-center cursor-pointer transition mt-1 ${
+                  mobileMenuOpen ? "px-4 justify-between" : "justify-center px-0"
+                } ${sidebarOpen ? "md:px-4 md:justify-between" : "md:justify-center md:px-0"} ${
+                  isTrafoActive
+                    ? "bg-purple-600/30 border-l-4 border-purple-400 text-purple-300 font-bold"
+                    : "hover:bg-white/5 text-purple-400 font-bold"
+                }`}
+              >
+                <span
+                  className={`text-lg ${mobileMenuOpen ? "hidden" : "inline"} ${
+                    sidebarOpen ? "md:hidden" : "md:inline"
+                  }`}
+                >
+                  🔌
+                </span>
+
+                <span
+                  className={`items-center justify-between w-full ${
+                    mobileMenuOpen ? "flex" : "hidden"
+                  } ${sidebarOpen ? "md:flex" : "md:hidden"}`}
+                >
+                  <span className="flex items-center gap-2 tracking-wide text-left">
+                    <span>🔌</span>
+                    <span>REGU TRANSFORMATOR &amp; GI</span>
+                  </span>
+                  <span className="text-[10px] text-purple-300">{openMenus.TRAFO ? "▼" : "▶"}</span>
+                </span>
+              </button>
+
+              {openMenus.TRAFO && (
+                <div
+                  className={`bg-[#181b1f] border-l-2 border-purple-500/50 ml-4 my-1 py-1 ${
+                    mobileMenuOpen ? "block" : "hidden"
+                  } ${sidebarOpen ? "md:block" : "md:hidden"}`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = trafoTab === "BULANAN" ? null : "BULANAN";
+                      setTrafoTab(next);
+                      if (next === "BULANAN" && trafoBulananGroups[0]) {
+                        setActiveGroup(trafoBulananGroups[0].id);
+                      }
+                    }}
+                    className={`w-full text-left px-3 py-2 md:py-1.5 text-xs flex items-center justify-between cursor-pointer transition ${
+                      trafoTab === "BULANAN"
+                        ? "text-purple-300 font-bold bg-purple-950/50"
+                        : "text-gray-300 hover:bg-white/5"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <span>📅</span>
+                      <span>1. Checklist Bulanan</span>
+                    </span>
+                    <span className="text-[10px]">{trafoTab === "BULANAN" ? "▼" : "▶"}</span>
+                  </button>
+
+                  {trafoTab === "BULANAN" && (
+                    <div className="pl-4 py-1 space-y-0.5 border-l border-purple-400/40 ml-3">
+                      {trafoBulananGroups.map((item) => (
+                        <button
+                          key={item.id}
+                          onClick={() => pickChecklistMobileSafe(item.id)}
+                          className={`w-full text-left px-2.5 py-2 md:py-1.5 text-[11px] rounded-r flex items-center gap-1.5 cursor-pointer transition ${
+                            activeGroup === item.id
+                              ? "bg-purple-600/35 text-white font-bold border-l-2 border-purple-300"
+                              : "text-gray-300 hover:bg-white/5"
+                          }`}
+                        >
+                          <span>•</span>
+                          <span>{item.menuTitle}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = trafoTab === "MINGGUAN" ? null : "MINGGUAN";
+                      setTrafoTab(next);
+                      if (next === "MINGGUAN" && trafoMingguanGroups[0]) {
+                        setActiveGroup(trafoMingguanGroups[0].id);
+                      }
+                    }}
+                    className={`w-full text-left px-3 py-2 md:py-1.5 text-xs flex items-center justify-between cursor-pointer transition mt-0.5 ${
+                      trafoTab === "MINGGUAN"
+                        ? "text-orange-300 font-bold bg-orange-950/50"
+                        : "text-gray-300 hover:bg-white/5"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <span>📆</span>
+                      <span>2. Checklist Mingguan</span>
+                    </span>
+                    <span className="text-[10px]">{trafoTab === "MINGGUAN" ? "▼" : "▶"}</span>
+                  </button>
+
+                  {trafoTab === "MINGGUAN" && (
+                    <div className="pl-4 py-1 space-y-0.5 border-l border-orange-400/40 ml-3">
+                      {trafoMingguanGroups.map((item) => (
+                        <button
+                          key={item.id}
+                          onClick={() => pickChecklistMobileSafe(item.id)}
+                          className={`w-full text-left px-2.5 py-2 md:py-1.5 text-[11px] rounded-r flex items-center gap-1.5 cursor-pointer transition ${
+                            activeGroup === item.id
+                              ? "bg-orange-600/35 text-white font-bold border-l-2 border-orange-300"
+                              : "text-gray-300 hover:bg-white/5"
+                          }`}
+                        >
+                          <span>•</span>
+                          <span>{item.menuTitle}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
           )}
 
           <div
@@ -3770,6 +3948,9 @@ export default function TontrackDashboard() {
                 : isTrafoActive
                 ? "Transformer & Gardu Induk Maintenance"
                 : "Maintenance of Switch Gear 6,3 kV"}
+            </div>
+            <div className="mt-2 pt-2 border-t border-gray-700 text-[11px] text-emerald-300">
+              Login: {currentUser.name}
             </div>
           </div>
         </aside>
