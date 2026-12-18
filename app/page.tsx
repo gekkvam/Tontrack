@@ -1014,11 +1014,11 @@ function SignaturePadModal({
               <button
                 type="button"
                 onClick={handleClear}
-                className="px-3 py-1.5 text-xs font-semibold border border-gray-300 rounded hover:bg-gray-100 cursor-pointer"
+                className="px-3 py-1.5 text-xs font-semibold border border-gray-300 rounded hover:bg-[#F7F8F7] cursor-pointer"
               >
                 Bersihkan
               </button>
-              <label className="px-3 py-1.5 text-xs font-semibold border border-blue-300 text-blue-700 bg-blue-50 rounded hover:bg-blue-100 cursor-pointer">
+              <label className="px-3 py-1.5 text-xs font-semibold border border-[#86EFAC] text-[#14532D] bg-[#ECFDF3] rounded hover:bg-[#DCFCE7] cursor-pointer">
                 Upload Gambar TTD
                 <input
                   type="file"
@@ -1033,7 +1033,7 @@ function SignaturePadModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3 py-1.5 text-xs font-semibold border border-gray-300 rounded hover:bg-gray-100 cursor-pointer"
+                className="px-3 py-1.5 text-xs font-semibold border border-gray-300 rounded hover:bg-[#F7F8F7] cursor-pointer"
               >
                 Batal
               </button>
@@ -1748,7 +1748,7 @@ export default function TontrackDashboard() {
       case "TRAFO_MINGGUAN":
         return { label: "TRAFO / GARDU INDUK — MINGGUAN", cls: "bg-orange-100 text-orange-800 border border-orange-300" };
       default:
-        return { label: "REGU SWITCHGEAR", cls: "bg-blue-100 text-blue-800 border border-blue-300" };
+        return { label: "REGU SWITCHGEAR", cls: "bg-[#DCFCE7] text-blue-800 border border-[#86EFAC]" };
     }
   };
 
@@ -2262,7 +2262,7 @@ export default function TontrackDashboard() {
                 <button
                   type="button"
                   onClick={() => setSignModalTarget(field)}
-                  className="bg-blue-600 text-white text-[10px] px-1.5 py-0.5 rounded shadow cursor-pointer"
+                  className="bg-[#166534] text-white text-[10px] px-1.5 py-0.5 rounded shadow cursor-pointer"
                 >
                   Ubah
                 </button>
@@ -2279,7 +2279,7 @@ export default function TontrackDashboard() {
             <button
               type="button"
               onClick={() => setSignModalTarget(field)}
-              className="no-print border border-dashed border-gray-400 hover:border-blue-600 hover:bg-blue-50/60 text-gray-500 hover:text-blue-700 rounded px-3 py-2 text-[11px] font-medium transition cursor-pointer"
+              className="no-print border border-dashed border-gray-400 hover:border-[#166534] hover:bg-[#ECFDF3]/60 text-gray-500 hover:text-[#14532D] rounded px-3 py-2 text-[11px] font-medium transition cursor-pointer"
             >
               &#9997; Klik untuk Tanda Tangan Digital
             </button>
@@ -2291,7 +2291,7 @@ export default function TontrackDashboard() {
           value={value}
           onChange={(e) => updateMeta(field, e.target.value)}
           placeholder={placeholderText}
-          className="meta-input block mx-auto w-full max-w-[260px] text-center font-bold underline bg-transparent border-b border-dashed border-gray-300 focus:border-blue-600 focus:bg-yellow-50/60 outline-none print:border-transparent print:bg-transparent"
+          className="meta-input block mx-auto w-full max-w-[260px] text-center font-bold underline bg-transparent border-b border-dashed border-gray-300 focus:border-[#166534] focus:bg-yellow-50/60 outline-none print:border-transparent print:bg-transparent"
         />
         <div className="print:text-[8.5px] leading-tight">{role}</div>
       </div>
@@ -3224,7 +3224,7 @@ export default function TontrackDashboard() {
                 onChange={(e) => setLoginUsername(e.target.value)}
                 placeholder="misal: switchgear / transmisi / instalasi / trafo"
                 required
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm text-black outline-none focus:border-blue-600"
+                className="w-full border border-gray-300 rounded px-3 py-2 text-sm text-black outline-none focus:border-[#166534]"
               />
             </div>
             <div>
@@ -3234,12 +3234,12 @@ export default function TontrackDashboard() {
                 onChange={(e) => setLoginPassword(e.target.value)}
                 placeholder="Masukkan password"
                 required
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm text-black outline-none focus:border-blue-600"
+                className="w-full border border-gray-300 rounded px-3 py-2 text-sm text-black outline-none focus:border-[#166534]"
               />
             </div>
             <button
               type="submit"
-              className="w-full bg-[#0d6efd] hover:bg-blue-700 text-white font-bold py-2.5 rounded text-sm cursor-pointer transition"
+              className="w-full bg-[#0d6efd] hover:bg-[#14532D] text-white font-bold py-2.5 rounded text-sm cursor-pointer transition"
             >
               Masuk Dashboard
             </button>
@@ -3477,7 +3477,7 @@ export default function TontrackDashboard() {
                     <button
                       type="button"
                       onClick={() => openArchiveEntry(e)}
-                      className="px-3 py-1.5 text-[11px] font-semibold border border-blue-300 text-blue-700 bg-blue-50 hover:bg-blue-100 rounded cursor-pointer"
+                      className="px-3 py-1.5 text-[11px] font-semibold border border-[#86EFAC] text-[#14532D] bg-[#ECFDF3] hover:bg-[#DCFCE7] rounded cursor-pointer"
                     >
                       Buka
                     </button>
@@ -3552,7 +3552,7 @@ export default function TontrackDashboard() {
           <button
             type="button"
             onClick={() => setArchiveOpen(true)}
-            className="bg-[#0d6efd] hover:bg-blue-700 text-white font-bold text-[11px] sm:text-xs px-2.5 sm:px-3 py-1.5 sm:py-2 rounded cursor-pointer whitespace-nowrap"
+            className="bg-[#0d6efd] hover:bg-[#14532D] text-white font-bold text-[11px] sm:text-xs px-2.5 sm:px-3 py-1.5 sm:py-2 rounded cursor-pointer whitespace-nowrap"
           >
             &#128194; Arsip
           </button>
@@ -3602,7 +3602,7 @@ export default function TontrackDashboard() {
                   mobileMenuOpen ? "px-4 justify-between" : "justify-center px-0"
                 } ${sidebarOpen ? "md:px-4 md:justify-between" : "md:justify-center md:px-0"} ${
                   grp.regu === "SWITCHGEAR"
-                    ? "bg-blue-600/30 border-l-4 border-[#0d6efd] text-amber-300 font-bold"
+                    ? "bg-[#166534]/30 border-l-4 border-[#0d6efd] text-amber-300 font-bold"
                     : "hover:bg-white/5 text-amber-400 font-bold"
                 }`}
               >
@@ -3639,7 +3639,7 @@ export default function TontrackDashboard() {
                       onClick={() => pickChecklistMobileSafe(item.id)}
                       className={`w-full text-left px-3 py-2 md:py-1.5 text-xs flex items-center gap-2 cursor-pointer transition ${
                         activeGroup === item.id
-                          ? "bg-blue-600/35 border-l-2 border-blue-300 text-white font-bold"
+                          ? "bg-[#166534]/35 border-l-2 border-[#86EFAC] text-white font-bold"
                           : "text-gray-300 hover:bg-white/5"
                       }`}
                     >
@@ -4101,28 +4101,28 @@ export default function TontrackDashboard() {
                   <button
                     type="button"
                     onClick={() => applyDatePreset("TODAY")}
-                    className="border border-gray-300 hover:bg-gray-100 rounded px-2 py-1.5 sm:py-1 text-[11px] bg-white font-medium cursor-pointer text-center"
+                    className="border border-gray-300 hover:bg-[#F7F8F7] rounded px-2 py-1.5 sm:py-1 text-[11px] bg-white font-medium cursor-pointer text-center"
                   >
                     Hari Ini
                   </button>
                   <button
                     type="button"
                     onClick={() => applyDatePreset("THIS_WEEK")}
-                    className="border border-gray-300 hover:bg-gray-100 rounded px-2 py-1.5 sm:py-1 text-[11px] bg-white font-medium cursor-pointer text-center"
+                    className="border border-gray-300 hover:bg-[#F7F8F7] rounded px-2 py-1.5 sm:py-1 text-[11px] bg-white font-medium cursor-pointer text-center"
                   >
                     Minggu Ini
                   </button>
                   <button
                     type="button"
                     onClick={() => applyDatePreset("THIS_MONTH")}
-                    className="border border-gray-300 hover:bg-gray-100 rounded px-2 py-1.5 sm:py-1 text-[11px] bg-white font-medium cursor-pointer text-center"
+                    className="border border-gray-300 hover:bg-[#F7F8F7] rounded px-2 py-1.5 sm:py-1 text-[11px] bg-white font-medium cursor-pointer text-center"
                   >
                     Bulan Ini
                   </button>
                   <button
                     type="button"
                     onClick={() => applyDatePreset("LAST_MONTH")}
-                    className="border border-gray-300 hover:bg-gray-100 rounded px-2 py-1.5 sm:py-1 text-[11px] bg-white font-medium cursor-pointer text-center"
+                    className="border border-gray-300 hover:bg-[#F7F8F7] rounded px-2 py-1.5 sm:py-1 text-[11px] bg-white font-medium cursor-pointer text-center"
                   >
                     Bulan Lalu
                   </button>

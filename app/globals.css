@@ -47,3 +47,15 @@
     break-inside: avoid !important;
   }
 }
+/* --- Tema Minimalis Forest Green (Donezo) --- */
+:root {
+  --donezo-bg: #F7F8F7;
+  --donezo-surface: #FFFFFF;
+  --donezo-primary: #166534;
+  --donezo-primary-dark: #14532D;
+  --donezo-border: #E5E7EB;
+}
+
+body {
+  background-color: var(--donezo-bg);
+}
