@@ -1207,7 +1207,7 @@ export default function TontrackDashboard() {
       ? activeSubSheets[grp.id]
       : sheetKeys[0];
   const rawSheet: SheetConfig = mergedDermagaSheet || grp.sheets[currentSheetId];
-  const sheet: SheetConfig & { apd?: string; tools?: string } =
+  const baseSheet: SheetConfig & { apd?: string; tools?: string } =
     grp.id === "trans_plts_t5"
       ? {
           ...rawSheet,
@@ -1216,6 +1216,20 @@ export default function TontrackDashboard() {
           subtitle: "(2X / WEEK)",
         }
       : rawSheet;
+
+  // Hilangkan poin/kolom 10 (Temperatur Kabel) khusus untuk semua checklist Switchgear -> sisa 9
+  const isSwitchgearRegu = grp.regu === "SWITCHGEAR";
+  const sheet: SheetConfig & { apd?: string; tools?: string } = isSwitchgearRegu
+    ? {
+        ...baseSheet,
+        condCount: 9,
+        col10Type: undefined,
+        conditions: (baseSheet.conditions || []).filter(
+          (c) => !/^\s*10[\.\)]/i.test(c) && !/temperatur\s*kabel/i.test(c)
+        ),
+      }
+    : baseSheet;
+
   const availableSheets: SheetConfig[] =
     grp.id === "trans_plts_t5" || mergedDermagaSheet ? [sheet] : (Object.values(grp.sheets) as SheetConfig[]);
 
