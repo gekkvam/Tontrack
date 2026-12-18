@@ -367,6 +367,7 @@ const TRAFO_BULANAN_INLINE: Record<string, any> = {
 
 /* ============================================================================
 - DATA INSPEKSI MINGGUAN GARDU INDUK (HVSG, TRAFO DAYA & TRAFO DISTRIBUSI)
+- Disesuaikan persis dengan 5 file PDF Inspeksi Mingguan November 2026
 - ========================================================================== */
 const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
   tm_hvsg_t4: {
@@ -384,9 +385,9 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
         section: "Trafo 70 KV & Switch Gear 6,3 KV",
         periode: "1 X 1 Week",
         dayDate: "4 Nov. 2026",
-        apd: "Catlepack,sepatu safety,helm,kacamata,kaos tangan",
+        apd: "Catlepack, sepatu safety, helm, kacamata, kaos tangan",
         tools: "Taspen, Grounding meter, Pulpen, kertas Checklist",
-        supervisor: "",
+        supervisor: "Yunus Palandongan",
         supervisorRole: "Trafo 70 KV & Switch Gear 6,3 KV Jr Officer",
         inspector: "",
         inspectorRole: "Tech Of Trafo 70 KV & Switch Gear 6,3 KV",
@@ -455,9 +456,9 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
         section: "Trafo 70 KV & Switch Gear 6,3 KV",
         periode: "1 X 1 Week",
         dayDate: "November 2026",
-        apd: "Catlepack,sepatu safety,helm,kacamata,kaos tangan",
+        apd: "Catlepack, sepatu safety, helm, kacamata, kaos tangan",
         tools: "Taspen, Grounding meter, Pulpen, kertas Checklist",
-        supervisor: "",
+        supervisor: "Yunus Palandongan",
         supervisorRole: "Trafo 70 KV & Switch Gear 6,3 KV Jr Officer",
         inspector: "",
         inspectorRole: "Tech Of Trafo 70 KV & Switch Gear 6,3 KV",
@@ -525,13 +526,15 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
         section: "Trafo 70 KV & Switch Gear 6,3 KV",
         periode: "1 X 1 Week",
         dayDate: "November 2026",
-        apd: "Catlepack,sepatu safety,helm,kacamata,kaos tangan",
+        apd: "Catlepack, sepatu safety, helm, kacamata, kaos tangan",
         tools: "Taspen, Grounding meter, Pulpen, kertas Checklist",
-        supervisor: "",
+        supervisor: "Yunus Palandongan",
         supervisorRole: "Trafo 70 KV & Switch Gear 6,3 KV Jr Officer",
         inspector: "",
         inspectorRole: "Tech Of Trafo 70 KV & Switch Gear 6,3 KV",
         trafoCols: [
+          { name: "Q0", area: "Tonasa 2/3" },
+          { name: "Q1", area: "Tonasa 2/3" },
           { name: "HVSG 7", area: "Tonasa 2/3" },
           { name: "HVSG 9", area: "Tonasa 2/3" },
           { name: "HVSG 10", area: "Tonasa 2/3" },
@@ -563,7 +566,7 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
             key: "hvsg_4",
             mainGroup: "HVSG",
             subGroup: "Ruangan",
-            item: "Exaust Fan (ON-OFF)",
+            item: "Level tekanan kompressor (250-350 bar)",
           },
           {
             no: "2",
@@ -579,7 +582,7 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
   tm_trafo_daya: {
     id: "tm_trafo_daya",
     regu: "TRAFO_MINGGUAN",
-    type: "TRAFO_WEEKLY",
+    type: "HVSG_MONTHLY",
     menuTitle: "Inspeksi Mingguan Trafo Daya",
     breadcrumb: "Dashboard / Trafo & Gardu Induk (Mingguan) / Trafo Daya",
     sheets: {
@@ -591,11 +594,15 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
         section: "Trafo 70 KV & Switch Gear 6,3 KV",
         periode: "1 X 1 Week",
         dayDate: "November 2026",
-        supervisor: "",
+        apd: "Catlepack, sepatu safety, helm, kacamata, kaos tangan",
+        tools: "Taspen, Grounding meter, Pulpen, kertas Checklist",
+        supervisor: "Yunus Palandongan",
         supervisorRole: "Trafo 70 KV & Switch Gear 6,3 KV Jr Officer",
         inspector: "",
         inspectorRole: "Tech Of Trafo 70 KV & Switch Gear 6,3 KV",
         trafoCols: [
+          { name: "T2 (T2/3)", area: "Tonasa 2/3" },
+          { name: "T3 (T2/3)", area: "Tonasa 2/3" },
           { name: "T1 (T4)", area: "Tonasa 4" },
           { name: "T2 (T4)", area: "Tonasa 4" },
           { name: "T3 (T4)", area: "Tonasa 4" },
@@ -604,10 +611,21 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
           { name: "T3 (T5)", area: "Tonasa 5" },
         ],
         trafoRows: [
-          { no: "1", item: "Level Minyak Konservator OLTC & Main Tank" },
-          { no: "2", item: "Pemeriksaan Kebocoran Minyak & Silika Gel" },
-          { no: "3", item: "Kondisi Motor Kipas Pendingin & Kontaktor" },
-          { no: "4", item: "Kondisi Bushing, Body Tank & Grounding / NGR" },
+          {
+            no: "1",
+            key: "td_1",
+            item: "Pembebanan Trafo (T2/3: 14,4 MVA | T4: 25,2 MVA | T5: 32 MVA)",
+          },
+          { no: "2", key: "td_2", item: "Suhu Top Oli (≤ 70 °C)" },
+          { no: "3", key: "td_3", item: "Suhu Belitan HV (22) (≤ 70 °C)" },
+          { no: "4", key: "td_4", item: "Suhu Belitan LV (22) (≤ 70 °C)" },
+          { no: "5", key: "td_5", item: "Kondisi Kipas pendingin (menyala)" },
+          { no: "6", key: "td_6", item: "Kondisi Silica gell Main Tank (orange/biru)" },
+          { no: "7", key: "td_7", item: "Kondisi Silica gell OLTC (orange/biru)" },
+          { no: "8", key: "td_8", item: "Kondisi MCB tidak TRIP" },
+          { no: "9", key: "td_9", item: "Kebocoran Oli Trafo" },
+          { no: "10", key: "td_10", item: "Level oli tangki konservator OLTC" },
+          { no: "11", key: "td_11", item: "Level oli tangki konservator Maintank" },
         ],
       },
     },
@@ -615,7 +633,7 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
   tm_trafo_distribusi: {
     id: "tm_trafo_distribusi",
     regu: "TRAFO_MINGGUAN",
-    type: "TRAFO_WEEKLY",
+    type: "HVSG_MONTHLY",
     menuTitle: "Inspeksi Mingguan Trafo Distribusi",
     breadcrumb: "Dashboard / Trafo & Gardu Induk (Mingguan) / Trafo Distribusi",
     sheets: {
@@ -627,20 +645,28 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
         section: "Trafo 70 KV & Switch Gear 6,3 KV",
         periode: "1 X 1 Week",
         dayDate: "November 2026",
-        supervisor: "",
+        apd: "Catlepack, sepatu safety, helm, kacamata, kaos tangan",
+        tools: "Taspen, Grounding meter, Pulpen, kertas Checklist",
+        supervisor: "Yunus Palandongan",
         supervisorRole: "Trafo 70 KV & Switch Gear 6,3 KV Jr Officer",
         inspector: "",
         inspectorRole: "Tech Of Trafo 70 KV & Switch Gear 6,3 KV",
         trafoCols: [
-          { name: "TR-1", area: "Distribusi" },
-          { name: "TR-2", area: "Distribusi" },
-          { name: "TR-3", area: "Distribusi" },
-          { name: "TR-4", area: "Distribusi" },
+          { name: "Trafo Auxiliary", area: "Tonasa 2/3" },
+          { name: "Trafo Power Station", area: "Tonasa 2/3" },
+          { name: "Trafo Kampus & Perum. Baru", area: "Tonasa 2/3" },
+          { name: "Trafo Emergency", area: "Tonasa 5" },
         ],
         trafoRows: [
-          { no: "1", item: "Level Minyak & Kebocoran Body Trafo" },
-          { no: "2", item: "Kondisi Isolator Bushing & Terminasi Kabel" },
-          { no: "3", item: "Kebersihan Area Gardu & Sistem Grounding" },
+          { no: "1", key: "dist_1", item: "Suhu Top Oli (≤ 70 °C)" },
+          { no: "2", key: "dist_2", item: "Suhu Belitan (≤ 70 °C)" },
+          { no: "3", key: "dist_3", item: "Kondisi Kipas pendingin (ON)" },
+          { no: "4", key: "dist_4", item: "Kondisi Silica gell Main Tank (orange/biru)" },
+          { no: "5", key: "dist_5", item: "Kondisi Silica gell OLTC (orange/biru)" },
+          { no: "6", key: "dist_6", item: "Kondisi level Oli" },
+          { no: "7", key: "dist_7", item: "Kebocoran Oli" },
+          { no: "8", key: "dist_8", item: "Kebersihan Trafo" },
+          { no: "9", key: "dist_9", item: "Kebersihan Ruangan" },
         ],
       },
     },
@@ -2869,7 +2895,10 @@ export default function TontrackDashboard() {
               const rec = records[`${effectiveSheetId}::${rowKey}`] || emptyRecord();
               const isInputRow =
                 row.item.toLowerCase().includes("pencatatan") ||
-                row.item.toLowerCase().includes("pemeriksaan tekanan sf 6");
+                row.item.toLowerCase().includes("pemeriksaan tekanan sf 6") ||
+                row.item.toLowerCase().includes("tekanan kompressor") ||
+                row.item.toLowerCase().includes("pembebanan trafo") ||
+                row.item.toLowerCase().includes("suhu ");
               const noSpan = noRowSpans[idx];
               const mainSpan = mainRowSpans[idx];
               const subSpan = subRowSpans[idx];
