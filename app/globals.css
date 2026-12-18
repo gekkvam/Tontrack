@@ -174,3 +174,42 @@ aside button[class*="bg-green-"] *,
 aside button[class*="bg-emerald-"] * {
   color: #FFFFFF !important;
 }
+
+/* --- FIX SUBMENU CHECKLIST: BACKGROUND JADI PUTIH BERSIH --- */
+aside div[class*="bg-slate-"],
+aside div[class*="bg-gray-9"],
+aside div[class*="bg-gray-8"],
+aside div[class*="bg-zinc-"],
+aside div[class*="bg-[#1"],
+aside div[class*="bg-[#2"],
+aside div[class*="bg-[#0"],
+aside ul {
+  background-color: #FFFFFF !important;
+  color: #1F2937 !important;
+}
+
+/* Pastikan container daftar submenu tidak tertimpa hijau */
+aside ul li,
+aside ul li a,
+aside ul li button,
+aside div > div > button:not([class*="bg-green"]):not([class*="bg-emerald"]):not([class*="bg-purple"]):not([class*="bg-red"]) {
+  background-color: #FFFFFF !important;
+  color: #1F2937 !important;
+}
+
+/* Item menu yang sedang aktif tetap Hijau Lembut dengan teks Hijau Tua (atau Hijau solid + putih) */
+aside ul li button[class*="bg-purple"],
+aside ul li a[class*="bg-purple"],
+aside ul li[class*="bg-purple"],
+aside div[class*="bg-purple"] {
+  background-color: #166534 !important;
+  color: #FFFFFF !important;
+}
+
+/* Pastikan teks menu yang sedang aktif berwarna PUTIH */
+aside ul li button[class*="bg-purple"] *,
+aside ul li a[class*="bg-purple"] *,
+aside ul li[class*="bg-purple"] *,
+aside div[class*="bg-purple"] * {
+  color: #FFFFFF !important;
+}
