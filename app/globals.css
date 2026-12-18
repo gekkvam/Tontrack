@@ -102,3 +102,75 @@ button[class*="bg-blue-"] *, button[class*="bg-red-"] *, button[class*="bg-green
 [class*="bg-blue-6"] *, [class*="bg-yellow-"] *, [class*="bg-amber-"] *, [class*="bg-red-6"] * {
   color: #FFFFFF !important;
 }
+/* --- FIX SIDEBAR: HITAM JADI PUTIH, UNGU JADI HIJAU --- */
+/* 1. Semua container gelap/hitam di sidebar jadi putih bersih */
+aside,
+aside > div,
+aside div[class*="bg-[#1"],
+aside div[class*="bg-[#2"],
+aside div[class*="bg-[#0"],
+aside div[class*="bg-slate-"],
+aside div[class*="bg-gray-8"],
+aside div[class*="bg-gray-9"],
+aside div[class*="bg-zinc-"],
+aside div[class*="bg-neutral-"],
+aside ul {
+  background-color: #FFFFFF !important;
+  color: #1F2937 !important;
+  border-color: #E5E7EB !important;
+}
+
+/* 2. Teks di dalam sidebar jadi abu gelap supaya jelas terbaca di atas putih */
+aside,
+aside p,
+aside span,
+aside a,
+aside button,
+aside li,
+aside div {
+  color: #1F2937 !important;
+}
+
+/* 3. Semua aksen ungu di sidebar (Header Regu & Item Aktif) jadi Hijau Forest */
+aside button[class*="bg-purple"],
+aside div[class*="bg-purple"],
+aside a[class*="bg-purple"],
+aside li[class*="bg-purple"],
+aside [class*="bg-violet"],
+aside [class*="bg-indigo"],
+aside [class*="border-purple"] {
+  background-color: #166534 !important;
+  color: #FFFFFF !important;
+  border-color: #14532D !important;
+}
+
+/* Pastikan teks di dalam menu aktif/header hijau tetap PUTIH */
+aside button[class*="bg-purple"] *,
+aside div[class*="bg-purple"] *,
+aside a[class*="bg-purple"] *,
+aside li[class*="bg-purple"] *,
+aside [class*="bg-violet"] *,
+aside [class*="bg-indigo"] * {
+  color: #FFFFFF !important;
+}
+
+/* 4. Hover menu sidebar jadi hijau sangat lembut */
+aside a:hover,
+aside button:hover {
+  background-color: #ECFDF3 !important;
+  color: #14532D !important;
+}
+
+/* 5. Pastikan tombol Logout tetap hijau solid dengan teks putih */
+aside button[class*="bg-red-"],
+aside button[class*="bg-green-"],
+aside button[class*="bg-emerald-"] {
+  background-color: #166534 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+aside button[class*="bg-red-"] *,
+aside button[class*="bg-green-"] *,
+aside button[class*="bg-emerald-"] * {
+  color: #FFFFFF !important;
+}
