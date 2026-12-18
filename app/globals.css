@@ -59,3 +59,55 @@
 body {
   background-color: var(--donezo-bg);
 }
+
+/* --- OVERRIDE TEMA MINIMALIS HIJAU (DONEZO) --- */
+:root {
+  --donezo-bg: #F7F8F7;
+  --donezo-surface: #FFFFFF;
+  --donezo-primary: #166534;
+  --donezo-primary-dark: #14532D;
+  --donezo-primary-soft: #ECFDF3;
+  --donezo-border: #E5E7EB;
+  --donezo-text: #1F2937;
+}
+
+body {
+  background-color: var(--donezo-bg) !important;
+  color: var(--donezo-text) !important;
+}
+
+/* Header & Sidebar jadi putih bersih ala Donezo */
+header, nav, aside {
+  background-color: #FFFFFF !important;
+  color: #1F2937 !important;
+  border-color: #E5E7EB !important;
+}
+
+/* Menu aktif / aksen ungu & biru jadi hijau forest */
+.bg-blue-600, .bg-blue-700, .bg-blue-500,
+.bg-purple-600, .bg-purple-700, .bg-indigo-600,
+.bg-slate-800, .bg-slate-900, .bg-gray-900, .bg-gray-800 {
+  background-color: #166534 !important;
+  color: #FFFFFF !important;
+}
+
+/* Hover tombol utama */
+.hover\:bg-blue-700:hover, .hover\:bg-blue-600:hover,
+.hover\:bg-purple-700:hover {
+  background-color: #14532D !important;
+}
+
+/* Latar belakang soft */
+.bg-blue-50, .bg-purple-50, .bg-indigo-50, .bg-gray-100, .bg-slate-100 {
+  background-color: #ECFDF3 !important;
+}
+
+/* Teks aksen */
+.text-blue-600, .text-blue-700, .text-purple-600, .text-purple-700 {
+  color: #166534 !important;
+}
+
+/* Border & Sudut lebih lembut */
+.border-blue-600, .border-purple-600, .border-blue-200 {
+  border-color: #BBF7D0 !important;
+}
