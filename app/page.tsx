@@ -600,6 +600,7 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
         supervisorRole: "Trafo 70 KV & Switch Gear 6,3 KV Jr Officer",
         inspector: "",
         inspectorRole: "Tech Of Trafo 70 KV & Switch Gear 6,3 KV",
+        showColDates: true,
         trafoCols: [
           { name: "T2 (T2/3)", area: "Tonasa 2/3" },
           { name: "T3 (T2/3)", area: "Tonasa 2/3" },
@@ -614,13 +615,13 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
           {
             no: "1",
             key: "td_1",
-            item: "Pembebanan Trafo (T2/3: 14,4 MVA | T4: 25,2 MVA | T5: 32 MVA)",
+            item: "Pembebanan Trafo:\nT2/3 : 14,4 MVA\nT4   : 25,2 MVA\nT5   : 32 MVA",
           },
           { no: "2", key: "td_2", item: "Suhu Top Oli (≤ 70 °C)" },
-          { no: "3", key: "td_3", item: "Suhu Belitan HV (22) (≤ 70 °C)" },
-          { no: "4", key: "td_4", item: "Suhu Belitan LV (22) (≤ 70 °C)" },
+          { no: "3", key: "td_3", item: "Suhu Belitan HV (22) (≤70°C)" },
+          { no: "4", key: "td_4", item: "Suhu Belitan LV (22) (≤70°C)" },
           { no: "5", key: "td_5", item: "Kondisi Kipas pendingin (menyala)" },
-          { no: "6", key: "td_6", item: "Kondisi Silica gell Main Tank (orange/biru)" },
+          { no: "6", key: "td_6", item: "kondisi Silica gell Main Tank (orange/biru)" },
           { no: "7", key: "td_7", item: "Kondisi Silica gell OLTC (orange/biru)" },
           { no: "8", key: "td_8", item: "Kondisi MCB tidak TRIP" },
           { no: "9", key: "td_9", item: "Kebocoran Oli Trafo" },
@@ -1366,6 +1367,27 @@ export default function TontrackDashboard() {
         meta_data: nextMeta,
       });
 
+      setSyncStatus(error ? "Gagal Simpan" : "Tersimpan ✓");
+    },
+    [effectiveSheetId, createDefaultMeta]
+  );
+
+  const updateColDate = useCallback(
+    async (areaKey: string, value: string) => {
+      const currentMeta = metaRef.current[effectiveSheetId] || createDefaultMeta();
+      const nextMeta: MetaPayload = {
+        ...currentMeta,
+        colDates: { ...(currentMeta.colDates || {}), [areaKey]: value },
+      };
+
+      metaRef.current = { ...metaRef.current, [effectiveSheetId]: nextMeta };
+      setMetaMap(metaRef.current);
+
+      setSyncStatus("Menyimpan...");
+      const { error } = await supabase.from("checklist_meta").upsert({
+        sheet_id: effectiveSheetId,
+        meta_data: nextMeta,
+      });
       setSyncStatus(error ? "Gagal Simpan" : "Tersimpan ✓");
     },
     [effectiveSheetId, createDefaultMeta]
@@ -2740,6 +2762,8 @@ export default function TontrackDashboard() {
     const lastIdx = cols.length - 1;
     const hasMainSubCol = rows.some((r) => Boolean(r.mainGroup) || Boolean(r.subGroup));
     const hasGroupCol = !hasMainSubCol && rows.some((r) => Boolean(r.group));
+    const showColDates = Boolean((sheet as any).showColDates);
+    const headerRowSpan = showColDates ? 4 : 3;
 
     const areaGroups: { area: string; cols: typeof cols }[] = [];
     cols.forEach((col) => {
@@ -2843,13 +2867,13 @@ export default function TontrackDashboard() {
           <thead>
             <tr className="bg-white font-bold text-center">
               <th
-                rowSpan={3}
+                rowSpan={headerRowSpan}
                 className="edge-l w-10 print:w-[24px] py-1.5 px-1 text-[12px] print:text-[9px]"
               >
                 No.
               </th>
               <th
-                rowSpan={3}
+                rowSpan={headerRowSpan}
                 colSpan={komponenHeaderColSpan}
                 className="py-1.5 px-2 text-center text-[13px] print:text-[8.5px]"
               >
@@ -2858,10 +2882,39 @@ export default function TontrackDashboard() {
               <th colSpan={cols.length} className="edge-r-print py-1 px-1 text-[13px] print:text-[8.5px]">
                 KONDISI
               </th>
-              <th rowSpan={3} className="no-print edge-r w-14 py-1 px-1 bg-emerald-50 text-emerald-800">
+              <th
+                rowSpan={headerRowSpan}
+                className="no-print edge-r w-14 py-1 px-1 bg-emerald-50 text-emerald-800"
+              >
                 Aksi
               </th>
             </tr>
+
+            {showColDates && (
+              <tr className="bg-white font-normal text-left">
+                {areaGroups.map((group, gi) => (
+                  <th
+                    key={`${group.area}-date-${gi}`}
+                    colSpan={group.cols.length}
+                    className={`py-1 px-1.5 text-[11px] print:text-[8px] ${
+                      gi === areaGroups.length - 1 ? "edge-r-print" : ""
+                    }`}
+                  >
+                    <div className="flex items-center gap-1">
+                      <span className="shrink-0 font-normal">Tanggal:</span>
+                      <input
+                        type="text"
+                        value={meta.colDates?.[group.area] || ""}
+                        onChange={(e) => updateColDate(group.area, e.target.value)}
+                        placeholder="dd/mm-yyyy"
+                        className="w-full min-w-0 bg-transparent outline-none font-semibold text-center"
+                      />
+                    </div>
+                  </th>
+                ))}
+              </tr>
+            )}
+
             <tr className="bg-white font-bold text-center">
               {areaGroups.map((group, gi) => (
                 <th
@@ -2949,7 +3002,13 @@ export default function TontrackDashboard() {
                       {row.group}
                     </td>
                   )}
-                  <td className="py-1 px-2 text-center font-medium">{row.item}</td>
+                  <td
+                    className={`py-1 px-2 font-medium whitespace-pre-line ${
+                      showColDates ? "text-left" : "text-center"
+                    }`}
+                  >
+                    {row.item}
+                  </td>
                   {cols.map((col, ci) => {
                     const val = rec.trafo?.[col.name] || "";
                     return (
