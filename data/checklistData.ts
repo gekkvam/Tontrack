@@ -2069,7 +2069,7 @@ const BASE_PDF_GROUPS: Record<string, PdfGroupConfig> = {
   trafo_bulanan_t5: {
     id: "trafo_bulanan_t5",
     regu: "TRAFO_BULANAN",
-    menuTitle: "1. Trafo Bulanan — Tonasa 5",
+    menuTitle: "Trafo Bulanan — Tonasa 5",
     breadcrumb: "Trafo Bulanan (1x/Bulan) | Main Sub 70/6,3 kV & Electrical Room Tonasa 5",
     type: "MATRIX",
     sheets: {
@@ -2120,7 +2120,7 @@ const BASE_PDF_GROUPS: Record<string, PdfGroupConfig> = {
   trafo_bulanan_t4: {
     id: "trafo_bulanan_t4",
     regu: "TRAFO_BULANAN",
-    menuTitle: "2. Trafo Bulanan — Tonasa 4",
+    menuTitle: "Trafo Bulanan — Tonasa 4",
     breadcrumb: "Trafo Bulanan (1x/Bulan) | Substation SS1, SS2, SS3 & SS4 Tonasa 4",
     type: "MATRIX",
     sheets: {
@@ -2169,7 +2169,7 @@ const BASE_PDF_GROUPS: Record<string, PdfGroupConfig> = {
   trafo_bulanan_t23_dist: {
     id: "trafo_bulanan_t23_dist",
     regu: "TRAFO_BULANAN",
-    menuTitle: "3. Trafo Bulanan — Tonasa 2/3 & Distribusi",
+    menuTitle: "Trafo Bulanan — Tonasa 2/3 & Distribusi",
     breadcrumb: "Trafo Bulanan (1x/Bulan) | Tonasa 2/3, Auxiliary Plant, Perumahan & Dermaga",
     type: "MATRIX",
     sheets: {

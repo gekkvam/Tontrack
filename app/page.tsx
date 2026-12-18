@@ -372,7 +372,7 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
   tm_hvsg_t4: {
     id: "tm_hvsg_t4",
     regu: "TRAFO_MINGGUAN",
-    type: "TRAFO_WEEKLY",
+    type: "HVSG_MONTHLY",
     menuTitle: "Inspeksi Mingguan HVSG Tonasa 4",
     breadcrumb: "Dashboard / Trafo & Gardu Induk (Mingguan) / HVSG Tonasa 4",
     sheets: {
@@ -383,7 +383,9 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
         subtitle: "INSPEKSI MINGGUAN HVSG TONASA 4",
         section: "Trafo 70 KV & Switch Gear 6,3 KV",
         periode: "1 X 1 Week",
-        dayDate: "November 2026",
+        dayDate: "4 Nov. 2026",
+        apd: "Catlepack,sepatu safety,helm,kacamata,kaos tangan",
+        tools: "Taspen, Grounding meter, Pulpen, kertas Checklist",
         supervisor: "",
         supervisorRole: "Trafo 70 KV & Switch Gear 6,3 KV Jr Officer",
         inspector: "",
@@ -399,11 +401,41 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
           { name: "HVSG 8", area: "Tonasa 4" },
         ],
         trafoRows: [
-          { no: "1", item: "Posisi Indikator ON / OFF & SF6 Pressure" },
-          { no: "2", item: "Kondisi Kebersihan & Pintu Lemari Mekanik" },
-          { no: "3", item: "Kondisi Heater & Lampu Penerangan Panel" },
-          { no: "4", item: "Kondisi Isolator & Area Bebas Benda Asing" },
-          { no: "5", item: "Kondisi Grounding & Disconnecting Switch (DS)" },
+          {
+            no: "1",
+            key: "hvsg_1",
+            mainGroup: "HVSG",
+            subGroup: "GAS SF 6",
+            item: "Pemeriksaan tekanan SF 6 (≤ 6 Bar)",
+          },
+          {
+            no: "1",
+            key: "hvsg_2",
+            mainGroup: "HVSG",
+            subGroup: "GAS SF 6",
+            item: "Pemeriksaan tekanan SF 6 VT (max/min)",
+          },
+          {
+            no: "1",
+            key: "hvsg_3",
+            mainGroup: "HVSG",
+            subGroup: "Sistem penggerak pegas",
+            item: "Indikator pegas (Charging)",
+          },
+          {
+            no: "1",
+            key: "hvsg_4",
+            mainGroup: "HVSG",
+            subGroup: "Ruangan",
+            item: "Exaust Fan (ON-OFF)",
+          },
+          {
+            no: "2",
+            key: "ds_1",
+            mainGroup: "DS",
+            subGroup: "Panel",
+            item: "Pemeriksaan kondisi MCB (tidak trip)",
+          },
         ],
       },
     },
@@ -411,7 +443,7 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
   tm_hvsg_t5: {
     id: "tm_hvsg_t5",
     regu: "TRAFO_MINGGUAN",
-    type: "TRAFO_WEEKLY",
+    type: "HVSG_MONTHLY",
     menuTitle: "Inspeksi Mingguan HVSG Tonasa 5",
     breadcrumb: "Dashboard / Trafo & Gardu Induk (Mingguan) / HVSG Tonasa 5",
     sheets: {
@@ -423,6 +455,8 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
         section: "Trafo 70 KV & Switch Gear 6,3 KV",
         periode: "1 X 1 Week",
         dayDate: "November 2026",
+        apd: "Catlepack,sepatu safety,helm,kacamata,kaos tangan",
+        tools: "Taspen, Grounding meter, Pulpen, kertas Checklist",
         supervisor: "",
         supervisorRole: "Trafo 70 KV & Switch Gear 6,3 KV Jr Officer",
         inspector: "",
@@ -437,11 +471,41 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
           { name: "HV 07", area: "Tonasa 5" },
         ],
         trafoRows: [
-          { no: "1", item: "Posisi Indikator ON / OFF & SF6 Pressure" },
-          { no: "2", item: "Kondisi Kebersihan & Pintu Lemari Mekanik" },
-          { no: "3", item: "Kondisi Heater & Lampu Penerangan Panel" },
-          { no: "4", item: "Kondisi Isolator & Area Bebas Benda Asing" },
-          { no: "5", item: "Kondisi Grounding & Disconnecting Switch (DS)" },
+          {
+            no: "1",
+            key: "hvsg_1",
+            mainGroup: "HVSG",
+            subGroup: "GAS SF 6",
+            item: "Pemeriksaan tekanan SF 6 (≤ 6 Bar)",
+          },
+          {
+            no: "1",
+            key: "hvsg_2",
+            mainGroup: "HVSG",
+            subGroup: "GAS SF 6",
+            item: "Pemeriksaan tekanan SF 6 VT (max/min)",
+          },
+          {
+            no: "1",
+            key: "hvsg_3",
+            mainGroup: "HVSG",
+            subGroup: "Sistem penggerak pegas",
+            item: "Indikator pegas (Charging)",
+          },
+          {
+            no: "1",
+            key: "hvsg_4",
+            mainGroup: "HVSG",
+            subGroup: "Ruangan",
+            item: "Exaust Fan (ON-OFF)",
+          },
+          {
+            no: "2",
+            key: "ds_1",
+            mainGroup: "DS",
+            subGroup: "Panel",
+            item: "Pemeriksaan kondisi MCB (tidak trip)",
+          },
         ],
       },
     },
@@ -449,7 +513,7 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
   tm_hvsg_t23: {
     id: "tm_hvsg_t23",
     regu: "TRAFO_MINGGUAN",
-    type: "TRAFO_WEEKLY",
+    type: "HVSG_MONTHLY",
     menuTitle: "Inspeksi Mingguan HVSG Tonasa 2/3",
     breadcrumb: "Dashboard / Trafo & Gardu Induk (Mingguan) / HVSG Tonasa 2/3",
     sheets: {
@@ -461,6 +525,8 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
         section: "Trafo 70 KV & Switch Gear 6,3 KV",
         periode: "1 X 1 Week",
         dayDate: "November 2026",
+        apd: "Catlepack,sepatu safety,helm,kacamata,kaos tangan",
+        tools: "Taspen, Grounding meter, Pulpen, kertas Checklist",
         supervisor: "",
         supervisorRole: "Trafo 70 KV & Switch Gear 6,3 KV Jr Officer",
         inspector: "",
@@ -471,11 +537,41 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
           { name: "HVSG 10", area: "Tonasa 2/3" },
         ],
         trafoRows: [
-          { no: "1", item: "Posisi Indikator ON / OFF & SF6 Pressure" },
-          { no: "2", item: "Kondisi Kebersihan & Pintu Lemari Mekanik" },
-          { no: "3", item: "Kondisi Heater & Lampu Penerangan Panel" },
-          { no: "4", item: "Kondisi Isolator & Area Bebas Benda Asing" },
-          { no: "5", item: "Kondisi Grounding & Disconnecting Switch (DS)" },
+          {
+            no: "1",
+            key: "hvsg_1",
+            mainGroup: "HVSG",
+            subGroup: "GAS SF 6",
+            item: "Pemeriksaan tekanan SF 6 (≤ 6 Bar)",
+          },
+          {
+            no: "1",
+            key: "hvsg_2",
+            mainGroup: "HVSG",
+            subGroup: "GAS SF 6",
+            item: "Pemeriksaan tekanan SF 6 VT (max/min)",
+          },
+          {
+            no: "1",
+            key: "hvsg_3",
+            mainGroup: "HVSG",
+            subGroup: "Sistem penggerak pegas",
+            item: "Indikator pegas (Charging)",
+          },
+          {
+            no: "1",
+            key: "hvsg_4",
+            mainGroup: "HVSG",
+            subGroup: "Ruangan",
+            item: "Exaust Fan (ON-OFF)",
+          },
+          {
+            no: "2",
+            key: "ds_1",
+            mainGroup: "DS",
+            subGroup: "Panel",
+            item: "Pemeriksaan kondisi MCB (tidak trip)",
+          },
         ],
       },
     },
@@ -2709,7 +2805,7 @@ export default function TontrackDashboard() {
         <table className="pdf-form w-full text-[11px]">
           <colgroup>
             <col className="print:w-[26px]" />
-            {hasMainSubCol && <col className="print:w-[28px]" />}
+            {hasMainSubCol && <col className="print:w-[40px]" />}
             {hasMainSubCol && <col className="print:w-[60px]" />}
             {hasGroupCol && <col className="print:w-[70px]" />}
             <col />
@@ -2771,7 +2867,9 @@ export default function TontrackDashboard() {
             {rows.map((row, idx) => {
               const rowKey = `TRAFO_${row.key || row.no}`;
               const rec = records[`${effectiveSheetId}::${rowKey}`] || emptyRecord();
-              const isInputRow = row.item.toLowerCase().includes("pencatatan");
+              const isInputRow =
+                row.item.toLowerCase().includes("pencatatan") ||
+                row.item.toLowerCase().includes("pemeriksaan tekanan sf 6");
               const noSpan = noRowSpans[idx];
               const mainSpan = mainRowSpans[idx];
               const subSpan = subRowSpans[idx];
@@ -2801,14 +2899,9 @@ export default function TontrackDashboard() {
                   {hasMainSubCol && mainSpan > 0 && (
                     <td
                       rowSpan={mainSpan}
-                      className="w-12 print:w-[28px] py-1 px-0.5 text-center font-bold align-middle"
+                      className="w-16 print:w-[40px] py-1 px-1 text-center font-bold align-middle"
                     >
-                      <div
-                        style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
-                        className="mx-auto tracking-wider text-[11px] print:text-[8.5px] font-bold"
-                      >
-                        {row.mainGroup}
-                      </div>
+                      {row.mainGroup}
                     </td>
                   )}
                   {hasMainSubCol && subSpan > 0 && (
@@ -2827,7 +2920,7 @@ export default function TontrackDashboard() {
                       {row.group}
                     </td>
                   )}
-                  <td className="py-1 px-2 font-medium">{row.item}</td>
+                  <td className="py-1 px-2 text-center font-medium">{row.item}</td>
                   {cols.map((col, ci) => {
                     const val = rec.trafo?.[col.name] || "";
                     return (
