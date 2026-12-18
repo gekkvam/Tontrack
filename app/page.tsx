@@ -1149,7 +1149,7 @@ export default function TontrackDashboard() {
     const found = REGU_ACCOUNTS.find(
       (acc) =>
         acc.username.toLowerCase() === loginUsername.trim().toLowerCase() &&
-        acc.password === loginPassword.trim()
+        acc.password.toLowerCase() === loginPassword.trim().toLowerCase()
     );
     if (!found) {
       setLoginError("Username atau password salah!");
