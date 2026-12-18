@@ -1698,9 +1698,6 @@ export default function TontrackDashboard() {
 
   /* ============================================================================
 - AUTO-FIT CETAK
-- Tinggi baris & ukuran font dihitung dari jumlah baris tiap lembar, sehingga
-- semua checklist pas 1 halaman A4 (tidak terlalu kecil, tidak terlalu besar).
-- Angka px di bawah = perkiraan tinggi tiap bagian form saat dicetak.
 - ========================================================================== */
   const printFit = (() => {
     const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -1711,7 +1708,7 @@ export default function TontrackDashboard() {
     let tableHead = 28;
     let extra = 0;
     let condPx = 0;
-    let minRow = 10; // tinggi minimum baris (baris 2 baris teks butuh lebih tinggi)
+    let minRow = 10;
 
     if (grp.type === "GENSET_WEEKLY") {
       rows = (sheet.items || []).length;
@@ -1719,7 +1716,7 @@ export default function TontrackDashboard() {
     } else if (grp.type === "THERMOVISI") {
       rows = (sheet.thermoRows || []).length;
       tableHead = 36;
-      minRow = 22; // label + sub-label = 2 baris teks
+      minRow = 22;
     } else if (grp.type === "LIGHTNING_ARRESTER") {
       rows = (sheet.trafoRows || []).length;
       tableHead = 38;
@@ -1741,7 +1738,6 @@ export default function TontrackDashboard() {
     const overhead = topPx + extra + tableHead + condPx + bottomPx;
 
     const n = Math.max(rows, 1);
-    // LPJ barisnya sedikit: baris dibuat tinggi supaya form memenuhi kertas ke bawah
     const fillPage = isLpjSheet;
     const rowH = clamp(
       Math.floor(((pageH - overhead) / n) * (fillPage ? 0.92 : 1)),
@@ -1834,7 +1830,6 @@ export default function TontrackDashboard() {
     });
   };
 
-  /* Lebar kolom saat cetak dikunci supaya teks tidak terpotong / baris tidak membengkak */
   const renderStandardColGroup = () => (
     <colgroup>
       <col className="print:w-[20px]" />
@@ -2325,15 +2320,16 @@ export default function TontrackDashboard() {
         {(sheet.items || []).map((it) => {
           const itemKey = `ITEM_${it.no}`;
           const rec = records[`${effectiveSheetId}::${itemKey}`] || emptyRecord();
+          const itemStandard = (it as any).standard || "";
 
           if (statusFilter !== "ALL" && !rec.weeks.includes(statusFilter)) return null;
-          if (q && !`${it.item} ${it.standard} ${rec.counter}`.toLowerCase().includes(q)) return null;
+          if (q && !`${it.item} ${itemStandard} ${rec.counter}`.toLowerCase().includes(q)) return null;
 
           return (
             <tr key={itemKey} className="hover:bg-slate-50 print-row">
               <td className="edge-l py-1 px-1 text-center font-semibold">{it.no}</td>
               <td className="py-1 px-2 font-medium">{it.item}</td>
-              <td className="py-1 px-2 text-center text-gray-700">{it.standard}</td>
+              <td className="py-1 px-2 text-center text-gray-700">{itemStandard}</td>
               {[0, 1, 2, 3, 4].map((wIdx) => {
                 const wVal = rec.weeks[wIdx] || "";
                 return (
@@ -2438,6 +2434,7 @@ export default function TontrackDashboard() {
           {(sheet.thermoRows || []).map((row, idx) => {
             const rowKey = `THERMO_${idx}`;
             const rec = records[`${effectiveSheetId}::${rowKey}`] || emptyRecord();
+            const rowStd = (row as any).std || "";
 
             if (
               statusFilter !== "ALL" &&
@@ -2445,7 +2442,7 @@ export default function TontrackDashboard() {
             ) {
               return null;
             }
-            if (q && !`${row.label} ${row.subLabel} ${row.std}`.toLowerCase().includes(q)) {
+            if (q && !`${row.label} ${row.subLabel} ${rowStd}`.toLowerCase().includes(q)) {
               return null;
             }
 
@@ -2458,7 +2455,7 @@ export default function TontrackDashboard() {
                     <div className="text-[10px] text-gray-600 leading-tight">{row.subLabel}</div>
                   )}
                 </td>
-                <td className="py-1 px-1 text-center font-semibold">{row.std}</td>
+                <td className="py-1 px-1 text-center font-semibold">{rowStd}</td>
                 {targets.map((target, ti) => {
                   const cell = rec.thermo?.[target] || { cond: "", temp: "" };
                   return (
@@ -3154,10 +3151,6 @@ export default function TontrackDashboard() {
             background: #ffffff !important;
           }
 
-          /* Ukuran cetak diatur otomatis lewat variabel:
-             --pf  = ukuran font tabel, --prh = tinggi baris data,
-             --print-zoom = pengecilan cadangan bila baris sangat banyak.
-             Nilainya dihitung dari jumlah baris (lihat printFit) agar pas 1 halaman. */
           .print-sheet {
             width: 100% !important;
             max-width: 100% !important;
