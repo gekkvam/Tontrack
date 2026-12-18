@@ -2420,7 +2420,17 @@ export default function TontrackDashboard() {
             <tr key={itemKey} className="hover:bg-slate-50 print-row">
               <td className="edge-l py-1 px-1 text-center font-semibold">{it.no}</td>
               <td className="py-1 px-2 font-medium">{it.item}</td>
-              <td className="py-1 px-2 text-center text-gray-700">{itemStandard}</td>
+              <td className="p-0">
+                <input
+                  type="text"
+                  value={rec.s || itemStandard}
+                  onChange={(e) =>
+                    updateRecord(itemKey, (prev) => ({ ...prev, s: e.target.value }))
+                  }
+                  placeholder="-"
+                  className="w-full h-6 px-2 text-center font-semibold text-gray-700 bg-transparent outline-none"
+                />
+              </td>
               {[0, 1, 2, 3, 4].map((wIdx) => {
                 const wVal = rec.weeks[wIdx] || "";
                 return (
