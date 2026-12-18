@@ -1152,7 +1152,7 @@ export default function TontrackDashboard() {
         acc.password.toLowerCase() === loginPassword.trim().toLowerCase()
     );
     if (!found) {
-      setLoginError("Username atau password salah!");
+      setLoginError(`Username atau password salah! (u:${loginUsername.trim().length}, p:${loginPassword.trim().length})`);
       return;
     }
     setLoginError("");
@@ -3229,9 +3229,8 @@ export default function TontrackDashboard() {
             </div>
             <div>
               <label className="block text-xs font-bold text-gray-700 mb-1">Password</label>
-              <input
-                type="password" autoCapitalize="none" autoCorrect="off" spellCheck={false}
-                value={loginPassword}
+              <input type="password" autoCapitalize="none" autoCorrect="off" spellCheck={false}
+                autoComplete="current-password" value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 placeholder="Masukkan password"
                 required
