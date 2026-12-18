@@ -3230,7 +3230,7 @@ export default function TontrackDashboard() {
             <div>
               <label className="block text-xs font-bold text-gray-700 mb-1">Password</label>
               <input
-                type="password"
+                type="password" autoCapitalize="none" autoCorrect="off" spellCheck={false}
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 placeholder="Masukkan password"
