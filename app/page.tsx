@@ -148,35 +148,35 @@ const TRAFO_BULANAN_INLINE: Record<string, any> = {
           { name: "HVSG 8", area: "Tonasa 4" },
         ],
         trafoRows: [
-          { no: "1", item: "Pencatatan Counter" },
-          { no: "2", item: "Pencatatan Tekanan SF 6" },
-          { no: "3", item: "[PANEL] Pemeriksaan Heater" },
-          { no: "4", item: "[PANEL] Pemeriksaan Posisi Indikator ON-OFF" },
-          { no: "5", item: "[PANEL] Pemeriksaan seal pintu lemari mekanik" },
-          { no: "6", item: "[PANEL] Pemeriksaan Kondisi pintu lemari mekanik" },
-          { no: "7", item: "[PANEL] Pemeriksaan Lubang kabel" },
-          { no: "8", item: "[HVSG] Pemeriksaan terminal wiring" },
-          { no: "9", item: "[HVSG] Pemeriksaan Kebersihan & bau-bauan Panel" },
-          { no: "10", item: "[HVSG] Pemeriksaan Kabel control" },
-          { no: "11", item: "[Isolator] Pemeriksaan Fisik isolator" },
-          { no: "12", item: "[Isolator] Pemeriksaan daerah bertegangan terhadap benda asing" },
-          { no: "13", item: "[Isolator] Pemeriksaan kebersihan isolator" },
-          { no: "14", item: "[Grounding] Pemeriksaan Grounding pemisah tanah" },
-          { no: "15", item: "[Grounding] Hasil pengukuran grounding" },
-          { no: "16", item: "[PANEL DS] Pemeriksaan Heater" },
-          { no: "17", item: "[PANEL DS] Pemeriksaan bau-bauan" },
-          { no: "18", item: "[PANEL DS] Pemeriksaan kondisi pintu" },
-          { no: "19", item: "[PANEL DS] Pemeriksaan seal kondisi pintu" },
-          { no: "20", item: "[PANEL DS] Pemeriksaan kondisi lubang" },
-          { no: "21", item: "[PANEL DS] Pemeriksaan Kondisi terminal wiring" },
-          { no: "22", item: "[DS] Pemeriksaan kelengkapan engkol" },
-          { no: "23", item: "[DS] Pemeriksaan kebersihan panel" },
-          { no: "24", item: "[DS] Pemeriksaan grounding Panel" },
-          { no: "25", item: "[DS] Pemeriksaan Kabel control" },
-          { no: "26", item: "[Isolator DS] Pemeriksaan Kebersihan isolator" },
-          { no: "27", item: "[Isolator DS] Pemeriksaan fisik isolator" },
-          { no: "28", item: "[Grounding DS] Pemeriksaan Grounding pemisah tanah" },
-          { no: "29", item: "[Grounding DS] Hasil pengukuran grounding" },
+          { no: "1", key: "hvsg_1", mainGroup: "HVSG", subGroup: "PANEL", item: "Pencatatan Counter" },
+          { no: "2", key: "hvsg_2", mainGroup: "HVSG", subGroup: "PANEL", item: "Pencatatan Tekanan SF 6" },
+          { no: "3", key: "hvsg_3", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan Heater" },
+          { no: "4", key: "hvsg_4", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan Posisi Indikator ON-OFF" },
+          { no: "5", key: "hvsg_5", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan seal pintu lemari mekanik" },
+          { no: "6", key: "hvsg_6", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan Kondisi pintu lemari mekanik" },
+          { no: "7", key: "hvsg_7", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan Lubang kabel" },
+          { no: "8", key: "hvsg_8", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan terminal wiring" },
+          { no: "9", key: "hvsg_9", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan Kebersihan & bau-bauan Panel" },
+          { no: "10", key: "hvsg_10", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan Kabel control" },
+          { no: "11", key: "hvsg_11", mainGroup: "HVSG", subGroup: "Isolator", item: "Pemeriksaan Fisik isolator" },
+          { no: "12", key: "hvsg_12", mainGroup: "HVSG", subGroup: "Isolator", item: "Pemeriksaan daerah bertegangan terhadap benda asing" },
+          { no: "13", key: "hvsg_13", mainGroup: "HVSG", subGroup: "Isolator", item: "Pemeriksaan kebersihan isolator" },
+          { no: "14", key: "hvsg_14a", mainGroup: "HVSG", subGroup: "grounding", item: "Pemeriksaan Grounding pemisah tanah" },
+          { no: "14", key: "hvsg_14b", mainGroup: "HVSG", subGroup: "grounding", item: "Hasil pengukuran grounding" },
+          { no: "1", key: "ds_1", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan Heater" },
+          { no: "2", key: "ds_2", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan bau-bauan" },
+          { no: "3", key: "ds_3", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan kondisi pintu" },
+          { no: "4", key: "ds_4", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan seal kondisi pintu" },
+          { no: "5", key: "ds_5", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan kondisi lubang" },
+          { no: "6", key: "ds_6", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan Kondisi terminal wiring" },
+          { no: "7", key: "ds_7", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan kelengkapan engkol" },
+          { no: "8", key: "ds_8", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan kebersihan panel" },
+          { no: "9", key: "ds_9", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan grounding Panel" },
+          { no: "10", key: "ds_10", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan Kabel control" },
+          { no: "11", key: "ds_11", mainGroup: "DS", subGroup: "Isolator", item: "Pemeriksaan Kebersihan isolator" },
+          { no: "13", key: "ds_13", mainGroup: "DS", subGroup: "Isolator", item: "Pemeriksaan fisik isolator" },
+          { no: "14", key: "ds_14a", mainGroup: "DS", subGroup: "grounding", item: "Pemeriksaan Grounding pemisah tanah" },
+          { no: "14", key: "ds_14b", mainGroup: "DS", subGroup: "grounding", item: "Hasil pengukuran grounding" },
         ],
       },
     },
@@ -214,35 +214,35 @@ const TRAFO_BULANAN_INLINE: Record<string, any> = {
           { name: "HV 07", area: "Tonasa 5" },
         ],
         trafoRows: [
-          { no: "1", item: "Pencatatan Counter" },
-          { no: "2", item: "Pencatatan Tekanan SF 6" },
-          { no: "3", item: "[PANEL] Pemeriksaan Heater" },
-          { no: "4", item: "[PANEL] Pemeriksaan Posisi Indikator ON-OFF" },
-          { no: "5", item: "[PANEL] Pemeriksaan seal pintu lemari mekanik" },
-          { no: "6", item: "[PANEL] Pemeriksaan Kondisi pintu lemari mekanik" },
-          { no: "7", item: "[PANEL] Pemeriksaan Lubang kabel" },
-          { no: "8", item: "[HVSG] Pemeriksaan terminal wiring" },
-          { no: "9", item: "[HVSG] Pemeriksaan Kebersihan & bau-bauan Panel" },
-          { no: "10", item: "[HVSG] Pemeriksaan Kabel control" },
-          { no: "11", item: "[Isolator] Pemeriksaan Fisik isolator" },
-          { no: "12", item: "[Isolator] Pemeriksaan daerah bertegangan terhadap benda asing" },
-          { no: "13", item: "[Isolator] Pemeriksaan kebersihan isolator" },
-          { no: "14", item: "[Grounding] Pemeriksaan Grounding pemisah tanah" },
-          { no: "15", item: "[Grounding] Hasil pengukuran grounding" },
-          { no: "16", item: "[PANEL DS] Pemeriksaan Heater" },
-          { no: "17", item: "[PANEL DS] Pemeriksaan bau-bauan" },
-          { no: "18", item: "[PANEL DS] Pemeriksaan kondisi pintu" },
-          { no: "19", item: "[PANEL DS] Pemeriksaan seal kondisi pintu" },
-          { no: "20", item: "[PANEL DS] Pemeriksaan kondisi lubang" },
-          { no: "21", item: "[PANEL DS] Pemeriksaan Kondisi terminal wiring" },
-          { no: "22", item: "[DS] Pemeriksaan kelengkapan engkol" },
-          { no: "23", item: "[DS] Pemeriksaan kebersihan panel" },
-          { no: "24", item: "[DS] Pemeriksaan grounding Panel" },
-          { no: "25", item: "[DS] Pemeriksaan Kabel control" },
-          { no: "26", item: "[Isolator DS] Pemeriksaan Kebersihan isolator" },
-          { no: "27", item: "[Isolator DS] Pemeriksaan fisik isolator" },
-          { no: "28", item: "[Grounding DS] Pemeriksaan Grounding pemisah tanah" },
-          { no: "29", item: "[Grounding DS] Hasil pengukuran grounding" },
+          { no: "1", key: "hvsg_1", mainGroup: "HVSG", subGroup: "PANEL", item: "Pencatatan Counter" },
+          { no: "2", key: "hvsg_2", mainGroup: "HVSG", subGroup: "PANEL", item: "Pencatatan Tekanan SF 6" },
+          { no: "3", key: "hvsg_3", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan Heater" },
+          { no: "4", key: "hvsg_4", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan Posisi Indikator ON-OFF" },
+          { no: "5", key: "hvsg_5", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan seal pintu lemari mekanik" },
+          { no: "6", key: "hvsg_6", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan Kondisi pintu lemari mekanik" },
+          { no: "7", key: "hvsg_7", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan Lubang kabel" },
+          { no: "8", key: "hvsg_8", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan terminal wiring" },
+          { no: "9", key: "hvsg_9", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan Kebersihan & bau-bauan Panel" },
+          { no: "10", key: "hvsg_10", mainGroup: "HVSG", subGroup: "PANEL", item: "Pemeriksaan Kabel control" },
+          { no: "11", key: "hvsg_11", mainGroup: "HVSG", subGroup: "Isolator", item: "Pemeriksaan Fisik isolator" },
+          { no: "12", key: "hvsg_12", mainGroup: "HVSG", subGroup: "Isolator", item: "Pemeriksaan daerah bertegangan terhadap benda asing" },
+          { no: "13", key: "hvsg_13", mainGroup: "HVSG", subGroup: "Isolator", item: "Pemeriksaan kebersihan isolator" },
+          { no: "14", key: "hvsg_14a", mainGroup: "HVSG", subGroup: "grounding", item: "Pemeriksaan Grounding pemisah tanah" },
+          { no: "14", key: "hvsg_14b", mainGroup: "HVSG", subGroup: "grounding", item: "Hasil pengukuran grounding" },
+          { no: "1", key: "ds_1", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan Heater" },
+          { no: "2", key: "ds_2", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan bau-bauan" },
+          { no: "3", key: "ds_3", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan kondisi pintu" },
+          { no: "4", key: "ds_4", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan seal kondisi pintu" },
+          { no: "5", key: "ds_5", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan kondisi lubang" },
+          { no: "6", key: "ds_6", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan Kondisi terminal wiring" },
+          { no: "7", key: "ds_7", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan kelengkapan engkol" },
+          { no: "8", key: "ds_8", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan kebersihan panel" },
+          { no: "9", key: "ds_9", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan grounding Panel" },
+          { no: "10", key: "ds_10", mainGroup: "DS", subGroup: "PANEL", item: "Pemeriksaan Kabel control" },
+          { no: "11", key: "ds_11", mainGroup: "DS", subGroup: "Isolator", item: "Pemeriksaan Kebersihan isolator" },
+          { no: "13", key: "ds_13", mainGroup: "DS", subGroup: "Isolator", item: "Pemeriksaan fisik isolator" },
+          { no: "14", key: "ds_14a", mainGroup: "DS", subGroup: "grounding", item: "Pemeriksaan Grounding pemisah tanah" },
+          { no: "14", key: "ds_14b", mainGroup: "DS", subGroup: "grounding", item: "Hasil pengukuran grounding" },
         ],
       },
     },
@@ -2855,8 +2855,8 @@ export default function TontrackDashboard() {
         <table className="pdf-form w-full text-[11px]">
           <colgroup>
             <col className="print:w-[26px]" />
-            {hasMainSubCol && <col className="print:w-[40px]" />}
-            {hasMainSubCol && <col className="print:w-[60px]" />}
+            {hasMainSubCol && <col className="print:w-[24px]" />}
+            {hasMainSubCol && <col className="print:w-[54px]" />}
             {hasGroupCol && <col className="print:w-[70px]" />}
             <col />
             {cols.map((c) => (
@@ -2981,9 +2981,14 @@ export default function TontrackDashboard() {
                   {hasMainSubCol && mainSpan > 0 && (
                     <td
                       rowSpan={mainSpan}
-                      className="w-16 print:w-[40px] py-1 px-1 text-center font-bold align-middle"
+                      className="w-10 print:w-[24px] py-1 px-0.5 text-center font-bold align-middle"
                     >
-                      {row.mainGroup}
+                      <div
+                        style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+                        className="mx-auto tracking-wider"
+                      >
+                        {row.mainGroup}
+                      </div>
                     </td>
                   )}
                   {hasMainSubCol && subSpan > 0 && (
