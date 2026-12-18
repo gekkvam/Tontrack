@@ -47,20 +47,8 @@
     break-inside: avoid !important;
   }
 }
-/* --- Tema Minimalis Forest Green (Donezo) --- */
-:root {
-  --donezo-bg: #F7F8F7;
-  --donezo-surface: #FFFFFF;
-  --donezo-primary: #166534;
-  --donezo-primary-dark: #14532D;
-  --donezo-border: #E5E7EB;
-}
 
-body {
-  background-color: var(--donezo-bg);
-}
-
-/* --- OVERRIDE TEMA MINIMALIS HIJAU (DONEZO) --- */
+/* --- OVERRIDE TEMA MINIMALIS 3 WARNA (DONEZO) --- */
 :root {
   --donezo-bg: #F7F8F7;
   --donezo-surface: #FFFFFF;
@@ -69,6 +57,7 @@ body {
   --donezo-primary-soft: #ECFDF3;
   --donezo-border: #E5E7EB;
   --donezo-text: #1F2937;
+  --donezo-muted: #6B7280;
 }
 
 body {
@@ -76,38 +65,97 @@ body {
   color: var(--donezo-text) !important;
 }
 
-/* Header & Sidebar jadi putih bersih ala Donezo */
-header, nav, aside {
+/* 1. Header & Sidebar jadi Putih Bersih */
+header, nav, aside,
+aside div[class*="bg-[#"],
+aside div[class*="bg-gray-9"],
+aside div[class*="bg-slate-9"],
+aside div[class*="bg-black"],
+aside div[class*="bg-zinc-9"] {
   background-color: #FFFFFF !important;
   color: #1F2937 !important;
   border-color: #E5E7EB !important;
 }
 
-/* Menu aktif / aksen ungu & biru jadi hijau forest */
-.bg-blue-600, .bg-blue-700, .bg-blue-500,
-.bg-purple-600, .bg-purple-700, .bg-indigo-600,
-.bg-slate-800, .bg-slate-900, .bg-gray-900, .bg-gray-800 {
+/* Pastikan teks di sidebar tetap gelap dan terbaca jelas */
+aside a, aside button, aside span, aside p, aside div {
+  color: #1F2937 !important;
+}
+
+/* 2. Paksa SEMUA warna-warni (biru, ungu, kuning, merah, oranye) jadi Hijau Forest atau Putih */
+[class*="bg-blue-"],
+[class*="bg-indigo-"],
+[class*="bg-purple-"],
+[class*="bg-violet-"],
+[class*="bg-sky-"],
+[class*="bg-cyan-"],
+[class*="bg-emerald-"],
+[class*="bg-green-"] {
   background-color: #166534 !important;
+  color: #FFFFFF !important;
+  border-color: #14532D !important;
+}
+
+[class*="bg-yellow-"],
+[class*="bg-amber-"],
+[class*="bg-orange-"],
+[class*="bg-red-"],
+[class*="bg-rose-"],
+[class*="bg-pink-"] {
+  background-color: #FFFFFF !important;
+  color: #1F2937 !important;
+  border: 1px solid #E5E7EB !important;
+}
+
+/* Warna tombol Logout & Badge tetap rapi (Putih ber-border atau Hijau) */
+aside button[class*="bg-red-"],
+button[class*="bg-red-"] {
+  background-color: #166534 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+
+/* Hover lembut */
+[class*="hover:bg-blue-"]:hover,
+[class*="hover:bg-purple-"]:hover,
+[class*="hover:bg-red-"]:hover,
+[class*="hover:bg-green-"]:hover {
+  background-color: #14532D !important;
   color: #FFFFFF !important;
 }
 
-/* Hover tombol utama */
-.hover\:bg-blue-700:hover, .hover\:bg-blue-600:hover,
-.hover\:bg-purple-700:hover {
-  background-color: #14532D !important;
-}
-
-/* Latar belakang soft */
-.bg-blue-50, .bg-purple-50, .bg-indigo-50, .bg-gray-100, .bg-slate-100 {
-  background-color: #ECFDF3 !important;
-}
-
-/* Teks aksen */
-.text-blue-600, .text-blue-700, .text-purple-600, .text-purple-700 {
+/* Teks warna-warni dinormalkan ke Hijau Forest / Abu Gelap */
+[class*="text-blue-"],
+[class*="text-purple-"],
+[class*="text-indigo-"],
+[class*="text-green-"],
+[class*="text-emerald-"] {
   color: #166534 !important;
 }
 
-/* Border & Sudut lebih lembut */
-.border-blue-600, .border-purple-600, .border-blue-200 {
-  border-color: #BBF7D0 !important;
+[class*="text-red-"],
+[class*="text-yellow-"],
+[class*="text-amber-"],
+[class*="text-orange-"] {
+  color: #1F2937 !important;
+}
+
+/* Pastikan teks di dalam tombol/kartu hijau tetap putih */
+[class*="bg-blue-"] *,
+[class*="bg-indigo-"] *,
+[class*="bg-purple-"] *,
+[class*="bg-green-"] *,
+[class*="bg-emerald-"] *,
+button[class*="bg-red-"] * {
+  color: #FFFFFF !important;
+}
+
+/* Hilangkan latar soft warna-warni */
+[class*="bg-blue-50"],
+[class*="bg-purple-50"],
+[class*="bg-indigo-50"],
+[class*="bg-yellow-50"],
+[class*="bg-red-50"] {
+  background-color: #ECFDF3 !important;
+  color: #166534 !important;
 }
