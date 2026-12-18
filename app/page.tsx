@@ -3952,7 +3952,26 @@ export default function TontrackDashboard() {
             <div className="mt-2 pt-2 border-t border-gray-700 text-[11px] text-emerald-300">
               Login: {currentUser.name}
             </div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="mt-3 w-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs py-2 rounded cursor-pointer transition flex items-center justify-center gap-1.5"
+            >
+              <span>??</span>
+              <span>Logout / Keluar Regu</span>
+            </button>
           </div>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            title="Logout / Keluar Regu"
+            className={`mt-2 w-full py-2.5 text-red-400 hover:bg-red-900/30 cursor-pointer items-center justify-center ${
+              mobileMenuOpen ? "hidden" : "flex"
+            } ${sidebarOpen ? "md:hidden" : "md:flex"}`}
+          >
+            <span className="text-base">??</span>
+          </button>
         </aside>
 
         <main className="flex-1 w-full min-w-0 p-3 sm:p-5 overflow-x-hidden print:overflow-visible print:p-0">
