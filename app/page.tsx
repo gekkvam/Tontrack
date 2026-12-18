@@ -1722,7 +1722,7 @@ export default function TontrackDashboard() {
       condPx = isContinuationPage ? 0 : (sheet.conditions || []).length * 12;
     }
 
-    const topPx = isContinuationPage ? 12 : grp.regu === "SWITCHGEAR" ? 95 : 150;
+    const topPx = isContinuationPage ? 12 : 150;
     const bottomPx = isNonFinalMultiPage ? 40 : 100;
     const overhead = topPx + extra + tableHead + condPx + bottomPx;
 
@@ -2029,61 +2029,54 @@ export default function TontrackDashboard() {
 
   const renderFormTop = () => {
     if (isContinuationPage) return null;
-    const isSwitchgearSheet = grp.regu === "SWITCHGEAR";
 
     return (
       <div className="print-top">
-        {!isSwitchgearSheet && (
-          <div className="flex items-center justify-between pl-2 pr-3 sm:pl-3 sm:pr-4 pt-0.5 pb-0 -mt-1 gap-3 print:pt-0 print:pb-0 print:mt-0 print:px-2">
-            <div className="flex items-center gap-2.5 print:gap-2 print:translate-y-1 min-w-0">
-              <img
-                src="/logo-tonasa.jpg"
-                alt="Logo PT Semen Tonasa"
-                className="w-28 h-28 sm:w-32 sm:h-32 print:w-20 print:h-20 print:-my-2 object-contain shrink-0"
-              />
-              <span className="text-[12px] sm:text-[13px] print:text-[13px] font-normal text-gray-800 whitespace-nowrap">
-                PT Semen Tonasa
-              </span>
-            </div>
-
-            <div className="flex items-center justify-end shrink-0">
-              {!sigImgError ? (
-                <img
-                  src="/logo%20sig.png"
-                  alt="Logo SIG"
-                  onError={() => setSigImgError(true)}
-                  className="h-11 sm:h-14 print:h-10 w-auto object-contain shrink-0"
-                />
-              ) : (
-                <svg
-                  viewBox="8 2 124 54"
-                  className="h-11 sm:h-14 print:h-10 w-auto shrink-0"
-                  aria-label="Logo SIG"
-                >
-                  <polygon points="70,3 54,17 61,17 70,9 79,17 86,17" fill="#dc2626" />
-                  <text
-                    x="70"
-                    y="51"
-                    textAnchor="middle"
-                    fill="#111111"
-                    fontFamily="Arial Black, Impact, sans-serif"
-                    fontWeight="900"
-                    fontSize="38"
-                    letterSpacing="2"
-                  >
-                    SIG
-                  </text>
-                </svg>
-              )}
-            </div>
+        <div className="flex items-center justify-between pl-2 pr-3 sm:pl-3 sm:pr-4 pt-0.5 pb-0 -mt-1 gap-3 print:pt-0 print:pb-0 print:mt-0 print:px-2">
+          <div className="flex items-center gap-2.5 print:gap-2 print:translate-y-1 min-w-0">
+            <img
+              src="/logo-tonasa.jpg"
+              alt="Logo PT Semen Tonasa"
+              className="w-28 h-28 sm:w-32 sm:h-32 print:w-20 print:h-20 print:-my-2 object-contain shrink-0"
+            />
+            <span className="text-[12px] sm:text-[13px] print:text-[13px] font-normal text-gray-800 whitespace-nowrap">
+              PT Semen Tonasa
+            </span>
           </div>
-        )}
 
-        <div
-          className={`text-center font-bold underline text-[17px] sm:text-[19px] print:text-[15px] leading-snug print:leading-tight pt-0 pb-0.5 print:pb-0 px-3 ${
-            isSwitchgearSheet ? "pt-2 print:pt-1" : "-mt-6 sm:-mt-7 print:-mt-1.5"
-          }`}
-        >
+          <div className="flex items-center justify-end shrink-0">
+            {!sigImgError ? (
+              <img
+                src="/logo%20sig.png"
+                alt="Logo SIG"
+                onError={() => setSigImgError(true)}
+                className="h-11 sm:h-14 print:h-10 w-auto object-contain shrink-0"
+              />
+            ) : (
+              <svg
+                viewBox="8 2 124 54"
+                className="h-11 sm:h-14 print:h-10 w-auto shrink-0"
+                aria-label="Logo SIG"
+              >
+                <polygon points="70,3 54,17 61,17 70,9 79,17 86,17" fill="#dc2626" />
+                <text
+                  x="70"
+                  y="51"
+                  textAnchor="middle"
+                  fill="#111111"
+                  fontFamily="Arial Black, Impact, sans-serif"
+                  fontWeight="900"
+                  fontSize="38"
+                  letterSpacing="2"
+                >
+                  SIG
+                </text>
+              </svg>
+            )}
+          </div>
+        </div>
+
+        <div className="text-center font-bold underline text-[17px] sm:text-[19px] print:text-[15px] leading-snug print:leading-tight pt-0 pb-0.5 print:pb-0 px-3 -mt-6 sm:-mt-7 print:-mt-1.5">
           {formTitle}
         </div>
 
