@@ -1149,7 +1149,7 @@ export default function TontrackDashboard() {
     const found = REGU_ACCOUNTS.find(
       (acc) =>
         acc.username.toLowerCase() === loginUsername.trim().toLowerCase() &&
-        acc.password === loginPassword
+        acc.password === loginPassword.trim()
     );
     if (!found) {
       setLoginError("Username atau password salah!");
@@ -1157,7 +1157,11 @@ export default function TontrackDashboard() {
     }
     setLoginError("");
     setCurrentUser(found);
-    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(found));
+    try {
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(found));
+    } catch {
+      // tetap izinkan masuk walau localStorage HP diblokir
+    }
 
     // Arahkan langsung ke menu regu masing-masing
     if (found.role === "SWITCHGEAR") {
@@ -3214,6 +3218,8 @@ export default function TontrackDashboard() {
               <label className="block text-xs font-bold text-gray-700 mb-1">Username</label>
               <input
                 type="text"
+                autoCapitalize="none"
+                autoCorrect="off"
                 value={loginUsername}
                 onChange={(e) => setLoginUsername(e.target.value)}
                 placeholder="misal: switchgear / transmisi / instalasi / trafo"
