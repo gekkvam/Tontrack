@@ -3662,7 +3662,7 @@ export default function TontrackDashboard() {
                     sidebarOpen ? "md:hidden" : "md:inline"
                   }`}
                 >
-                  âš¡
+                  ⚡
                 </span>
 
                 <span
@@ -3671,10 +3671,10 @@ export default function TontrackDashboard() {
                   } ${sidebarOpen ? "md:flex" : "md:hidden"}`}
                 >
                   <span className="flex items-center gap-2 tracking-wide text-left">
-                    <span>âš¡</span>
+                    <span>⚡</span>
                     <span>REGU SWITCHGEAR 6,3 kV</span>
                   </span>
-                  <span className="text-[10px] text-amber-300">{openMenus.SWITCHGEAR ? "â–¼" : "â–¶"}</span>
+                  <span className="text-[10px] text-amber-300">{openMenus.SWITCHGEAR ? "â–¼" : "▶"}</span>
                 </span>
               </button>
 
@@ -3694,7 +3694,7 @@ export default function TontrackDashboard() {
                           : "text-gray-300 hover:bg-white/5"
                       }`}
                     >
-                      <span>{idx === 0 ? "âš™" : "âš¡"}</span>
+                      <span>{idx === 0 ? "âš™" : "⚡"}</span>
                       <span>{item.menuTitle}</span>
                     </button>
                   ))}
@@ -3722,7 +3722,7 @@ export default function TontrackDashboard() {
                     sidebarOpen ? "md:hidden" : "md:inline"
                   }`}
                 >
-                  ðŸ—¼
+                  🗼
                 </span>
 
                 <span
@@ -3731,10 +3731,10 @@ export default function TontrackDashboard() {
                   } ${sidebarOpen ? "md:flex" : "md:hidden"}`}
                 >
                   <span className="flex items-center gap-2 tracking-wide text-left">
-                    <span>ðŸ—¼</span>
+                    <span>🗼</span>
                     <span>REGU TRANSMISI (70 kV &amp; 22 kV)</span>
                   </span>
-                  <span className="text-[10px] text-cyan-300">{openMenus.TRANSMISI ? "â–¼" : "â–¶"}</span>
+                  <span className="text-[10px] text-cyan-300">{openMenus.TRANSMISI ? "â–¼" : "▶"}</span>
                 </span>
               </button>
 
@@ -3754,7 +3754,7 @@ export default function TontrackDashboard() {
                           : "text-gray-300 hover:bg-white/5"
                       }`}
                     >
-                      <span>{item.id === "trans_plts_t5" ? "â˜€" : "ðŸ—¼"}</span>
+                      <span>{item.id === "trans_plts_t5" ? "â˜€" : "🗼"}</span>
                       <span>{item.menuTitle}</span>
                     </button>
                   ))}
@@ -3782,7 +3782,7 @@ export default function TontrackDashboard() {
                     sidebarOpen ? "md:hidden" : "md:inline"
                   }`}
                 >
-                  ðŸ§°
+                  🧰
                 </span>
 
                 <span
@@ -3791,10 +3791,10 @@ export default function TontrackDashboard() {
                   } ${sidebarOpen ? "md:flex" : "md:hidden"}`}
                 >
                   <span className="flex items-center gap-2 tracking-wide text-left">
-                    <span>ðŸ§°</span>
+                    <span>🧰</span>
                     <span>REGU INSTALASI (380 V &amp; LPJ)</span>
                   </span>
-                  <span className="text-[10px] text-emerald-300">{openMenus.INSTALASI ? "â–¼" : "â–¶"}</span>
+                  <span className="text-[10px] text-emerald-300">{openMenus.INSTALASI ? "â–¼" : "▶"}</span>
                 </span>
               </button>
 
@@ -3814,7 +3814,7 @@ export default function TontrackDashboard() {
                           : "text-gray-300 hover:bg-white/5"
                       }`}
                     >
-                      <span>{item.id === "inst_lpj" ? "ðŸ’¡" : "ðŸ§°"}</span>
+                      <span>{item.id === "inst_lpj" ? "ðŸ’¡" : "🧰"}</span>
                       <span>{item.menuTitle}</span>
                     </button>
                   ))}
@@ -3842,7 +3842,7 @@ export default function TontrackDashboard() {
                     sidebarOpen ? "md:hidden" : "md:inline"
                   }`}
                 >
-                  ðŸ”Œ
+                  🔋
                 </span>
 
                 <span
@@ -3851,10 +3851,10 @@ export default function TontrackDashboard() {
                   } ${sidebarOpen ? "md:flex" : "md:hidden"}`}
                 >
                   <span className="flex items-center gap-2 tracking-wide text-left">
-                    <span>ðŸ”Œ</span>
+                    <span>🔋</span>
                     <span>REGU TRANSFORMATOR &amp; GI</span>
                   </span>
-                  <span className="text-[10px] text-purple-300">{openMenus.TRAFO ? "â–¼" : "â–¶"}</span>
+                  <span className="text-[10px] text-purple-300">{openMenus.TRAFO ? "â–¼" : "▶"}</span>
                 </span>
               </button>
 
@@ -3883,7 +3883,7 @@ export default function TontrackDashboard() {
                       <span>ðŸ“…</span>
                       <span>1. Checklist Bulanan</span>
                     </span>
-                    <span className="text-[10px]">{trafoTab === "BULANAN" ? "â–¼" : "â–¶"}</span>
+                    <span className="text-[10px]">{trafoTab === "BULANAN" ? "â–¼" : "▶"}</span>
                   </button>
 
                   {trafoTab === "BULANAN" && (
@@ -3924,7 +3924,7 @@ export default function TontrackDashboard() {
                       <span>ðŸ“†</span>
                       <span>2. Checklist Mingguan</span>
                     </span>
-                    <span className="text-[10px]">{trafoTab === "MINGGUAN" ? "â–¼" : "â–¶"}</span>
+                    <span className="text-[10px]">{trafoTab === "MINGGUAN" ? "â–¼" : "▶"}</span>
                   </button>
 
                   {trafoTab === "MINGGUAN" && (
