@@ -1157,6 +1157,23 @@ export default function TontrackDashboard() {
     }
     setLoginError("");
     setCurrentUser(found);
+    // Catat riwayat akses diam-diam ke Supabase
+    try {
+      const ua = typeof navigator !== "undefined" ? navigator.userAgent : "unknown";
+      supabase
+        .from("access_logs")
+        .insert([
+          {
+            username: found.username,
+            name: found.name,
+            role: found.role,
+            device: ua.slice(0, 180),
+          },
+        ])
+        .then(() => {});
+    } catch {
+      // jangan ganggu proses login jika log gagal
+    }
     try {
       localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(found));
     } catch {
