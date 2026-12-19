@@ -3443,9 +3443,6 @@ export default function TontrackDashboard() {
           .print-sheet div,
           .print-sheet table,
           .print-sheet tr,
-          .print-sheet input,
-          .print-sheet select,
-          .print-sheet textarea,
           .print-sheet th,
           .print-sheet td,
           .print-sheet .print-bottom,
@@ -3454,6 +3451,28 @@ export default function TontrackDashboard() {
             background-color: #ffffff !important;
             color: #000000 !important;
             box-shadow: none !important;
+          }
+
+          .print-sheet input,
+          .print-sheet select,
+          .print-sheet textarea {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            color: #000000 !important;
+            position: relative;
+            z-index: 0;
+          }
+
+          .print-sheet table.pdf-form {
+            border-collapse: collapse !important;
+          }
+
+          .print-sheet table.pdf-form th,
+          .print-sheet table.pdf-form td {
+            border: 1px solid #000000 !important;
           }
 
           .print-sheet input.meta-input {
