@@ -1857,7 +1857,7 @@ export default function TontrackDashboard() {
   const printFit = (() => {
     const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
     const landscape = grp.type === "THERMOVISI";
-    const pageH = landscape ? 690 : 1070;
+    const pageH = landscape ? 640 : 980;
 
     let rows = 0;
     let tableHead = 28;
@@ -1889,7 +1889,7 @@ export default function TontrackDashboard() {
     }
 
     const topPx = isContinuationPage ? 12 : 150;
-    const bottomPx = isNonFinalMultiPage ? 40 : 100;
+    const bottomPx = isNonFinalMultiPage ? 40 : 130;
     const overhead = topPx + extra + tableHead + condPx + bottomPx;
 
     const n = Math.max(rows, 1);
@@ -3332,7 +3332,7 @@ export default function TontrackDashboard() {
         @media print {
           @page {
             size: ${grp.type === "THERMOVISI" ? "A4 landscape" : "A4 portrait"};
-            margin: 3mm;
+            margin: 5mm;
           }
 
           html,
@@ -3435,6 +3435,23 @@ export default function TontrackDashboard() {
             font-size: var(--pf, 8px) !important;
             height: calc(var(--prh, 14px) - 1px) !important;
             line-height: calc(var(--prh, 14px) - 1px) !important;
+          }
+
+          
+          /* Paksa semua area cetak menjadi putih bersih seperti kertas HVS */
+          .print-sheet,
+          .print-sheet *,
+          .print-sheet input,
+          .print-sheet select,
+          .print-sheet textarea,
+          .print-sheet th,
+          .print-sheet td,
+          .print-sheet .print-bottom,
+          .print-sheet .print-sign-col {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            box-shadow: none !important;
           }
 
           .print-sheet input.meta-input {
