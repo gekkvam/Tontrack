@@ -3588,6 +3588,18 @@ export default function TontrackDashboard() {
           >
             {syncStatus}
           </span>
+              {currentUser?.role === "ADMIN" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowAccessLogs(true);
+                    loadAccessLogs();
+                  }}
+                  className="bg-[#166534] hover:bg-[#14532D] text-white font-bold text-[11px] sm:text-xs px-2.5 sm:px-3 py-1.5 sm:py-2 rounded cursor-pointer whitespace-nowrap"
+                >
+                  Riwayat Akses
+                </button>
+              )}
           <button
             type="button"
             onClick={() => setArchiveOpen(true)}
