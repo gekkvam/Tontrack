@@ -822,6 +822,15 @@ Object.values(ALL_GROUPS).forEach((g: any) =>
   })
 );
 
+interface AccessLog {
+  id: number;
+  username: string;
+  name: string;
+  role: string;
+  action: string;
+  user_agent: string;
+  created_at: string;
+}
 interface ArchiveEntry {
   reguKey: string;
   fullId: string;
@@ -1089,6 +1098,47 @@ export default function TontrackDashboard() {
   const [archiveOpen, setArchiveOpen] = useState<boolean>(false);
   const [archiveDate, setArchiveDate] = useState<string>("");
 
+  const [logOpen, setLogOpen] = useState<boolean>(false);
+  const [accessLogs, setAccessLogs] = useState<AccessLog[]>([]);
+  const [logRole, setLogRole] = useState<string>("ALL");
+  const [logLoading, setLogLoading] = useState<boolean>(false);
+
+  const logAccess = useCallback(
+    async (user: UserAccount, action: "LOGIN" | "LOGOUT" | "RESUME") => {
+      try {
+        await supabase.from("access_logs").insert({
+          username: user.username,
+          name: user.name,
+          role: user.role,
+          action,
+          user_agent: typeof navigator !== "undefined" ? navigator.userAgent : "",
+        });
+      } catch {
+        // jangan ganggu user kalau pencatatan gagal
+      }
+    },
+    []
+  );
+
+  const loadAccessLogs = async () => {
+    setLogLoading(true);
+    const { data } = await supabase
+      .from("access_logs")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(500);
+    setAccessLogs((data as AccessLog[]) || []);
+    setLogLoading(false);
+  };
+
+  const formatWita = (iso: string) =>
+    new Date(iso).toLocaleString("id-ID", { timeZone: "Asia/Makassar", hour12: false }) + " WITA";
+
+  const shortDevice = (ua: string) =>
+    /iPhone|iPad/i.test(ua) ? "iOS" : /Android/i.test(ua) ? "Android" : /Windows/i.test(ua) ? "Windows" : /Mac/i.test(ua) ? "Mac" : "Lainnya";
+
+  const filteredLogs = accessLogs.filter((l) => logRole === "ALL" || l.role === logRole);
+
   useEffect(() => {
     const today = formatDateISO(new Date());
     setDateFrom((prev) => prev || today);
@@ -1117,6 +1167,12 @@ export default function TontrackDashboard() {
       if (saved) {
         const parsed: UserAccount = JSON.parse(saved);
         setCurrentUser(parsed);
+        try {
+          if (!sessionStorage.getItem("tontrack_logged")) {
+            sessionStorage.setItem("tontrack_logged", "1");
+            logAccess(parsed, "RESUME");
+          }
+        } catch {}
         if (parsed.role === "SWITCHGEAR") {
           setOpenMenus({ SWITCHGEAR: true, TRANSMISI: false, INSTALASI: false, TRAFO: false });
           const first = Object.values(ALL_GROUPS).find((g: any) => g.regu === "SWITCHGEAR");
@@ -1157,6 +1213,8 @@ export default function TontrackDashboard() {
     }
     setLoginError("");
     setCurrentUser(found);
+    try { sessionStorage.setItem("tontrack_logged", "1"); } catch {}
+    logAccess(found, "LOGIN");
     try {
       localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(found));
     } catch {
@@ -1186,6 +1244,8 @@ export default function TontrackDashboard() {
   };
 
   const handleLogout = () => {
+    if (currentUser) logAccess(currentUser, "LOGOUT");
+    try { sessionStorage.removeItem("tontrack_logged"); } catch {}
     localStorage.removeItem(AUTH_STORAGE_KEY);
     setCurrentUser(null);
     setLoginUsername("");
@@ -3421,6 +3481,94 @@ export default function TontrackDashboard() {
         }}
       />
 
+      {logOpen && currentUser.role === "ADMIN" && (
+        <div className="no-print fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3">
+          <div className="bg-white rounded-lg shadow-2xl border border-gray-300 w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden">
+            <div className="bg-[#212529] text-white px-4 py-2.5 flex items-center justify-between">
+              <div className="font-bold text-sm">&#128065; Log Akses Regu</div>
+              <button
+                type="button"
+                onClick={() => setLogOpen(false)}
+                className="text-gray-300 hover:text-white text-lg px-1.5 cursor-pointer"
+              >
+                &#10005;
+              </button>
+            </div>
+
+            <div className="p-3 border-b border-gray-200 flex flex-wrap items-center gap-2 text-xs">
+              <select
+                value={logRole}
+                onChange={(e) => setLogRole(e.target.value)}
+                className="border border-gray-300 rounded px-2 py-1 text-xs"
+              >
+                <option value="ALL">Semua Regu</option>
+                <option value="SWITCHGEAR">Switchgear</option>
+                <option value="TRANSMISI">Transmisi</option>
+                <option value="INSTALASI">Instalasi</option>
+                <option value="TRAFO">Trafo &amp; GI</option>
+              </select>
+              <button
+                type="button"
+                onClick={loadAccessLogs}
+                className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 cursor-pointer font-semibold"
+              >
+                &#8635; Muat Ulang
+              </button>
+              <span className="text-gray-500">{filteredLogs.length} catatan (maks. 500 terbaru)</span>
+            </div>
+
+            <div className="overflow-auto">
+              <table className="w-full text-xs">
+                <thead className="bg-gray-100 sticky top-0">
+                  <tr>
+                    <th className="text-left px-3 py-2">Waktu</th>
+                    <th className="text-left px-3 py-2">Regu</th>
+                    <th className="text-left px-3 py-2">Nama</th>
+                    <th className="text-left px-3 py-2">Aksi</th>
+                    <th className="text-left px-3 py-2">Perangkat</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {logLoading && (
+                    <tr>
+                      <td colSpan={5} className="text-center py-6 text-gray-500">Memuat...</td>
+                    </tr>
+                  )}
+                  {!logLoading && filteredLogs.length === 0 && (
+                    <tr>
+                      <td colSpan={5} className="text-center py-6 text-gray-500">Belum ada catatan akses.</td>
+                    </tr>
+                  )}
+                  {filteredLogs.map((l) => (
+                    <tr key={l.id} className="border-t border-gray-200 hover:bg-gray-50">
+                      <td className="px-3 py-1.5 whitespace-nowrap">{formatWita(l.created_at)}</td>
+                      <td className="px-3 py-1.5 font-semibold">{l.role}</td>
+                      <td className="px-3 py-1.5">
+                        {l.name} <span className="text-gray-400">({l.username})</span>
+                      </td>
+                      <td className="px-3 py-1.5">
+                        <span
+                          className={`px-1.5 py-0.5 rounded font-bold text-[10px] ${
+                            l.action === "LOGIN"
+                              ? "bg-emerald-100 text-emerald-800"
+                              : l.action === "LOGOUT"
+                              ? "bg-gray-200 text-gray-700"
+                              : "bg-blue-100 text-blue-800"
+                          }`}
+                        >
+                          {l.action}
+                        </span>
+                      </td>
+                      <td className="px-3 py-1.5">{shortDevice(l.user_agent || "")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
       {archiveOpen && (
         <div className="no-print fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3">
           <div className="bg-white rounded-lg shadow-2xl border border-gray-300 w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
@@ -3549,6 +3697,18 @@ export default function TontrackDashboard() {
           >
             {syncStatus}
           </span>
+          {currentUser.role === "ADMIN" && (
+            <button
+              type="button"
+              onClick={() => {
+                setLogOpen(true);
+                loadAccessLogs();
+              }}
+              className="bg-amber-500 hover:bg-amber-600 text-black font-bold text-[11px] sm:text-xs px-2.5 sm:px-3 py-1.5 sm:py-2 rounded cursor-pointer whitespace-nowrap"
+            >
+              &#128065; Log Akses
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setArchiveOpen(true)}
