@@ -2472,7 +2472,7 @@ export default function TontrackDashboard() {
       </thead>
 
       <tbody>
-        {(sheet.items || []).map((it) => {
+        {(sheet.items || []).map((it, idx) => {
           const itemKey = it.no ? `ITEM_${it.no}` : `ITEM_ROW_${idx}`;
           const rec = records[`${effectiveSheetId}::${itemKey}`] || emptyRecord();
           const itemStandard = (it as any).standard || "";
