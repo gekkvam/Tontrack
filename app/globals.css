@@ -213,3 +213,45 @@ aside ul li[class*="bg-purple"] *,
 aside div[class*="bg-purple"] * {
   color: #FFFFFF !important;
 }
+
+/* --- PAKSA SELURUH AREA SIDEBAR & SUBMENU JADI PUTIH BERSIH --- */
+aside,
+aside > *,
+aside div,
+aside ul,
+aside li,
+aside section,
+aside header,
+aside nav {
+  background-color: #FFFFFF !important;
+  color: #1F2937 !important;
+  border-color: #E5E7EB !important;
+}
+
+/* Pastikan semua tombol menu & header regu di sidebar berlatar putih dan teks gelap */
+aside button,
+aside a {
+  background-color: #FFFFFF !important;
+  color: #1F2937 !important;
+}
+
+/* Hover halus hijau sangat muda supaya tetap terasa interaktif */
+aside button:hover,
+aside a:hover {
+  background-color: #F3F4F6 !important;
+  color: #14532D !important;
+}
+
+/* Kecualikan HANYA tombol Logout di bagian bawah agar tetap berwarna hijau */
+aside button[class*="bg-red-"],
+aside button[class*="bg-green-"],
+aside button[class*="bg-emerald-"] {
+  background-color: #166534 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+aside button[class*="bg-red-"] *,
+aside button[class*="bg-green-"] *,
+aside button[class*="bg-emerald-"] * {
+  color: #FFFFFF !important;
+}
