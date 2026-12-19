@@ -348,7 +348,7 @@ const TRAFO_BULANAN_INLINE: Record<string, any> = {
           { no: "3", key: "6", group: "Panel OLTC", item: "Pencatatan Counter OLTC" },
           { no: "3", key: "7", group: "Panel OLTC", item: "Kondisi terminasi kabel" },
           { no: "3", key: "8", group: "Panel OLTC", item: "Kondisi karet seal pintu" },
-          { no: "3", key: "9", group: "Panel OLTC", item: "Kondisi grounding   (â‰¤70Â°C)" },
+          { no: "3", key: "9", group: "Panel OLTC", item: "Kondisi grounding   (≤70°C)" },
           { no: "3", key: "10", group: "Panel OLTC", item: "Keberadaan engkol" },
           { no: "3", key: "11", group: "Panel OLTC", item: "kebersihan panel" },
           { no: "4", key: "12", group: "kipas", item: "Kondisi kontaktor motor kipas" },
@@ -408,7 +408,7 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
             key: "hvsg_1",
             mainGroup: "HVSG",
             subGroup: "GAS SF 6",
-            item: "Pemeriksaan tekanan SF 6 (â‰¤ 6 Bar)",
+            item: "Pemeriksaan tekanan SF 6 (≤ 6 Bar)",
           },
           {
             no: "1",
@@ -478,7 +478,7 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
             key: "hvsg_1",
             mainGroup: "HVSG",
             subGroup: "GAS SF 6",
-            item: "Pemeriksaan tekanan SF 6 (â‰¤ 6 Bar)",
+            item: "Pemeriksaan tekanan SF 6 (≤ 6 Bar)",
           },
           {
             no: "1",
@@ -546,7 +546,7 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
             key: "hvsg_1",
             mainGroup: "HVSG",
             subGroup: "GAS SF 6",
-            item: "Pemeriksaan tekanan SF 6 (â‰¤ 6 Bar)",
+            item: "Pemeriksaan tekanan SF 6 (≤ 6 Bar)",
           },
           {
             no: "1",
@@ -618,9 +618,9 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
             key: "td_1",
             item: "Pembebanan Trafo:\nT2/3 : 14,4 MVA\nT4   : 25,2 MVA\nT5   : 32 MVA",
           },
-          { no: "2", key: "td_2", item: "Suhu Top Oli (â‰¤ 70 Â°C)" },
-          { no: "3", key: "td_3", item: "Suhu Belitan HV (22) (â‰¤70Â°C)" },
-          { no: "4", key: "td_4", item: "Suhu Belitan LV (22) (â‰¤70Â°C)" },
+          { no: "2", key: "td_2", item: "Suhu Top Oli (≤ 70 °C)" },
+          { no: "3", key: "td_3", item: "Suhu Belitan HV (22) (≤70°C)" },
+          { no: "4", key: "td_4", item: "Suhu Belitan LV (22) (≤70°C)" },
           { no: "5", key: "td_5", item: "Kondisi Kipas pendingin (menyala)" },
           { no: "6", key: "td_6", item: "kondisi Silica gell Main Tank (orange/biru)" },
           { no: "7", key: "td_7", item: "Kondisi Silica gell OLTC (orange/biru)" },
@@ -660,8 +660,8 @@ const TRAFO_MINGGUAN_INLINE: Record<string, any> = {
           { name: "Trafo Emergency", area: "Tonasa 5" },
         ],
         trafoRows: [
-          { no: "1", key: "dist_1", item: "Suhu Top Oli (â‰¤ 70 Â°C)" },
-          { no: "2", key: "dist_2", item: "Suhu Belitan (â‰¤ 70 Â°C)" },
+          { no: "1", key: "dist_1", item: "Suhu Top Oli (≤ 70 °C)" },
+          { no: "2", key: "dist_2", item: "Suhu Belitan (≤ 70 °C)" },
           { no: "3", key: "dist_3", item: "Kondisi Kipas pendingin (ON)" },
           { no: "4", key: "dist_4", item: "Kondisi Silica gell Main Tank (orange/biru)" },
           { no: "5", key: "dist_5", item: "Kondisi Silica gell OLTC (orange/biru)" },
@@ -976,7 +976,7 @@ function SignaturePadModal({
           <div>
             <div className="text-xs text-gray-300">Tanda Tangan Digital</div>
             <div className="font-bold text-sm">
-              {title} {signerName ? `â€” ${signerName}` : ""}
+              {title} {signerName ? `— ${signerName}` : ""}
             </div>
           </div>
           <button
@@ -984,7 +984,7 @@ function SignaturePadModal({
             onClick={onClose}
             className="text-gray-300 hover:text-white text-lg px-1.5 cursor-pointer"
           >
-            âœ•
+            ✕
           </button>
         </div>
 
@@ -1144,28 +1144,6 @@ export default function TontrackDashboard() {
     }
   }, []);
 
-    const [showAccessLogs, setShowAccessLogs] = useState(false);
-  const [accessLogs, setAccessLogs] = useState<any[]>([]);
-  const [loadingLogs, setLoadingLogs] = useState(false);
-
-  const loadAccessLogs = async () => {
-    setLoadingLogs(true);
-    try {
-      const { data, error } = await supabase
-        .from("access_logs")
-        .select("*")
-        .order("accessed_at", { ascending: false })
-        .limit(50);
-      if (!error && data) {
-        setAccessLogs(data);
-      }
-    } catch {
-      // abaikan jika offline
-    } finally {
-      setLoadingLogs(false);
-    }
-  };
-
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     const found = REGU_ACCOUNTS.find(
@@ -1179,23 +1157,6 @@ export default function TontrackDashboard() {
     }
     setLoginError("");
     setCurrentUser(found);
-    // Catat riwayat akses diam-diam ke Supabase
-    try {
-      const ua = typeof navigator !== "undefined" ? navigator.userAgent : "unknown";
-      supabase
-        .from("access_logs")
-        .insert([
-          {
-            username: found.username,
-            name: found.name,
-            role: found.role,
-            device: ua.slice(0, 180),
-          },
-        ])
-        .then(() => {});
-    } catch {
-      // jangan ganggu proses login jika log gagal
-    }
     try {
       localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(found));
     } catch {
@@ -1468,7 +1429,7 @@ export default function TontrackDashboard() {
           setMetaMap(loadedMeta);
         }
 
-        setSyncStatus("Supabase âœ“");
+        setSyncStatus("Supabase ✓");
       } catch {
         setSyncStatus("Supabase Offline");
       }
@@ -1495,7 +1456,7 @@ export default function TontrackDashboard() {
         updated_at: new Date().toISOString(),
       });
 
-      setSyncStatus(error ? "Gagal Simpan" : "Tersimpan âœ“");
+      setSyncStatus(error ? "Gagal Simpan" : "Tersimpan ✓");
     },
     [effectiveSheetId, grp.id]
   );
@@ -1515,7 +1476,7 @@ export default function TontrackDashboard() {
         meta_data: nextMeta,
       });
 
-      setSyncStatus(error ? "Gagal Simpan" : "Tersimpan âœ“");
+      setSyncStatus(error ? "Gagal Simpan" : "Tersimpan ✓");
     },
     [effectiveSheetId, createDefaultMeta]
   );
@@ -1536,7 +1497,7 @@ export default function TontrackDashboard() {
         sheet_id: effectiveSheetId,
         meta_data: nextMeta,
       });
-      setSyncStatus(error ? "Gagal Simpan" : "Tersimpan âœ“");
+      setSyncStatus(error ? "Gagal Simpan" : "Tersimpan ✓");
     },
     [effectiveSheetId, createDefaultMeta]
   );
@@ -1554,7 +1515,7 @@ export default function TontrackDashboard() {
     recordsRef.current = copy;
     setRecords(copy);
 
-    setSyncStatus("Direset âœ“");
+    setSyncStatus("Direset ✓");
     setMobileMenuOpen(false);
   };
 
@@ -1783,9 +1744,9 @@ export default function TontrackDashboard() {
       case "INSTALASI":
         return { label: "REGU INSTALASI", cls: "bg-emerald-100 text-emerald-800 border border-emerald-300" };
       case "TRAFO_BULANAN":
-        return { label: "TRAFO / GARDU INDUK â€” BULANAN", cls: "bg-purple-100 text-purple-800 border border-purple-300" };
+        return { label: "TRAFO / GARDU INDUK — BULANAN", cls: "bg-purple-100 text-purple-800 border border-purple-300" };
       case "TRAFO_MINGGUAN":
-        return { label: "TRAFO / GARDU INDUK â€” MINGGUAN", cls: "bg-orange-100 text-orange-800 border border-orange-300" };
+        return { label: "TRAFO / GARDU INDUK — MINGGUAN", cls: "bg-orange-100 text-orange-800 border border-orange-300" };
       default:
         return { label: "REGU SWITCHGEAR", cls: "bg-[#DCFCE7] text-blue-800 border border-[#86EFAC]" };
     }
@@ -2095,7 +2056,7 @@ export default function TontrackDashboard() {
                   }
                   className="appearance-none w-full h-6 text-center font-bold bg-transparent outline-none cursor-pointer"
                 >
-                  <option value="">Â·</option>
+                  <option value="">·</option>
                   <option value="V">&#10003;</option>
                 </select>
               </td>
@@ -2133,7 +2094,7 @@ export default function TontrackDashboard() {
                         cond: { ...prev.cond, "10": e.target.value },
                       }))
                     }
-                    placeholder="Â°C"
+                    placeholder="°C"
                     className="w-full h-6 text-center font-semibold bg-transparent outline-none"
                   />
                 ) : (
@@ -2147,7 +2108,7 @@ export default function TontrackDashboard() {
                     }
                     className="appearance-none w-full h-6 text-center font-bold bg-transparent outline-none cursor-pointer"
                   >
-                    <option value="">Â·</option>
+                    <option value="">·</option>
                     <option value="V">&#10003;</option>
                     <option value="O">O</option>
                     <option value="X">X</option>
@@ -2489,7 +2450,7 @@ export default function TontrackDashboard() {
                       }
                       className="appearance-none w-full h-6 text-center font-bold bg-transparent outline-none cursor-pointer"
                     >
-                      <option value="">Â·</option>
+                      <option value="">·</option>
                       <option value="V">&#10003;</option>
                       <option value="O">O</option>
                       <option value="X">X</option>
@@ -2568,7 +2529,7 @@ export default function TontrackDashboard() {
             {targets.map((target, ti) => (
               <React.Fragment key={`${target}-sub`}>
                 <th className="py-1 w-10">KOND</th>
-                <th className={`py-1 w-12 ${ti === targets.length - 1 ? "edge-r-print" : ""}`}>Â°C</th>
+                <th className={`py-1 w-12 ${ti === targets.length - 1 ? "edge-r-print" : ""}`}>°C</th>
               </React.Fragment>
             ))}
           </tr>
@@ -2618,7 +2579,7 @@ export default function TontrackDashboard() {
                           }
                           className="appearance-none w-full h-6 text-center font-bold bg-transparent outline-none cursor-pointer"
                         >
-                          <option value="">Â·</option>
+                          <option value="">·</option>
                           <option value="V">&#10003;</option>
                           <option value="O">O</option>
                           <option value="X">X</option>
@@ -2637,7 +2598,7 @@ export default function TontrackDashboard() {
                               },
                             }))
                           }
-                          placeholder="Â°C"
+                          placeholder="°C"
                           className="w-full h-6 text-center font-semibold bg-transparent outline-none"
                         />
                       </td>
@@ -2757,7 +2718,7 @@ export default function TontrackDashboard() {
                         }
                         className="appearance-none w-full h-7 text-center font-bold bg-transparent outline-none cursor-pointer"
                       >
-                        <option value="">Â·</option>
+                        <option value="">·</option>
                         <option value="V">&#10003;</option>
                         <option value="O">O</option>
                         <option value="X">X</option>
@@ -2769,7 +2730,7 @@ export default function TontrackDashboard() {
                   <button
                     type="button"
                     onClick={() => handleFillRowGoodTrafo(rowKey)}
-                    title="Isi semua unit menjadi GOOD (âœ“)"
+                    title="Isi semua unit menjadi GOOD (✓)"
                     className="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded cursor-pointer"
                   >
                     &#10003; All
@@ -2874,7 +2835,7 @@ export default function TontrackDashboard() {
                       }
                       className="appearance-none w-full h-7 text-center font-bold bg-transparent outline-none cursor-pointer"
                     >
-                      <option value="">Â·</option>
+                      <option value="">·</option>
                       <option value="V">&#10003;</option>
                       <option value="O">O</option>
                       <option value="X">X</option>
@@ -2889,7 +2850,7 @@ export default function TontrackDashboard() {
                           trafo: { ...(prev.trafo || {}), condition: "V" },
                         }))
                       }
-                      title="Set Condition menjadi GOOD (âœ“)"
+                      title="Set Condition menjadi GOOD (✓)"
                       className="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded cursor-pointer"
                     >
                       &#10003; Good
@@ -3194,7 +3155,7 @@ export default function TontrackDashboard() {
                             }
                             className="appearance-none w-full h-7 text-center font-bold bg-transparent outline-none cursor-pointer"
                           >
-                            <option value="">Â·</option>
+                            <option value="">·</option>
                             <option value="V">&#10003;</option>
                             <option value="O">O</option>
                             <option value="X">X</option>
@@ -3208,7 +3169,7 @@ export default function TontrackDashboard() {
                       <button
                         type="button"
                         onClick={() => handleFillRowGoodTrafo(rowKey)}
-                        title="Isi semua unit menjadi GOOD (âœ“)"
+                        title="Isi semua unit menjadi GOOD (✓)"
                         className="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded cursor-pointer"
                       >
                         &#10003; All
@@ -3473,7 +3434,7 @@ export default function TontrackDashboard() {
                 onClick={() => setArchiveOpen(false)}
                 className="text-gray-300 hover:text-white text-lg px-1.5 cursor-pointer"
               >
-                âœ•
+                ✕
               </button>
             </div>
 
@@ -3507,9 +3468,9 @@ export default function TontrackDashboard() {
                     <div className="text-[10px] text-gray-500">
                       Periode: {e.from ? formatDateIndo(e.from) : "..."} s/d{" "}
                       {e.to ? formatDateIndo(e.to) : "..."}
-                      {" â€¢ "}
+                      {" • "}
                       {e.filled} isian
-                      {e.savedAt && ` â€¢ disimpan ${new Date(e.savedAt).toLocaleString("id-ID")}`}
+                      {e.savedAt && ` • disimpan ${new Date(e.savedAt).toLocaleString("id-ID")}`}
                     </div>
                   </div>
                   <div className="flex gap-1.5 shrink-0">
@@ -3543,7 +3504,7 @@ export default function TontrackDashboard() {
             aria-label="Buka atau Kecilkan Menu Regu"
             className="md:hidden text-gray-200 hover:text-white bg-white/10 w-9 h-9 flex items-center justify-center rounded text-lg cursor-pointer shrink-0"
           >
-            {mobileMenuOpen ? "âœ•" : "â˜°"}
+            {mobileMenuOpen ? "✕" : "☰"}
           </button>
 
           <img
@@ -3554,7 +3515,7 @@ export default function TontrackDashboard() {
 
           <span className="font-bold text-sm sm:text-base truncate">
             <span className="sm:hidden">Tontrack</span>
-            <span className="hidden sm:inline">Tontrack â€” Semen Tonasa Grid</span>
+            <span className="hidden sm:inline">Tontrack — Semen Tonasa Grid</span>
           </span>
 
           <button
@@ -3588,18 +3549,6 @@ export default function TontrackDashboard() {
           >
             {syncStatus}
           </span>
-              {currentUser?.role === "ADMIN" && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowAccessLogs(true);
-                    loadAccessLogs();
-                  }}
-                  className="bg-[#166534] hover:bg-[#14532D] text-white font-bold text-[11px] sm:text-xs px-2.5 sm:px-3 py-1.5 sm:py-2 rounded cursor-pointer whitespace-nowrap"
-                >
-                  Riwayat Akses
-                </button>
-              )}
           <button
             type="button"
             onClick={() => setArchiveOpen(true)}
@@ -3674,7 +3623,7 @@ export default function TontrackDashboard() {
                     <span>⚡</span>
                     <span>REGU SWITCHGEAR 6,3 kV</span>
                   </span>
-                  <span className="text-[10px] text-amber-300">{openMenus.SWITCHGEAR ? "â–¼" : "▶"}</span>
+                  <span className="text-[10px] text-amber-300">{openMenus.SWITCHGEAR ? "▼" : "▶"}</span>
                 </span>
               </button>
 
@@ -3694,7 +3643,7 @@ export default function TontrackDashboard() {
                           : "text-gray-300 hover:bg-white/5"
                       }`}
                     >
-                      <span>{idx === 0 ? "âš™" : "⚡"}</span>
+                      <span>{idx === 0 ? "⚙" : "⚡"}</span>
                       <span>{item.menuTitle}</span>
                     </button>
                   ))}
@@ -3734,7 +3683,7 @@ export default function TontrackDashboard() {
                     <span>🗼</span>
                     <span>REGU TRANSMISI (70 kV &amp; 22 kV)</span>
                   </span>
-                  <span className="text-[10px] text-cyan-300">{openMenus.TRANSMISI ? "â–¼" : "▶"}</span>
+                  <span className="text-[10px] text-cyan-300">{openMenus.TRANSMISI ? "▼" : "▶"}</span>
                 </span>
               </button>
 
@@ -3754,7 +3703,7 @@ export default function TontrackDashboard() {
                           : "text-gray-300 hover:bg-white/5"
                       }`}
                     >
-                      <span>{item.id === "trans_plts_t5" ? "â˜€" : "🗼"}</span>
+                      <span>{item.id === "trans_plts_t5" ? "☀" : "🗼"}</span>
                       <span>{item.menuTitle}</span>
                     </button>
                   ))}
@@ -3794,7 +3743,7 @@ export default function TontrackDashboard() {
                     <span>🧰</span>
                     <span>REGU INSTALASI (380 V &amp; LPJ)</span>
                   </span>
-                  <span className="text-[10px] text-emerald-300">{openMenus.INSTALASI ? "â–¼" : "▶"}</span>
+                  <span className="text-[10px] text-emerald-300">{openMenus.INSTALASI ? "▼" : "▶"}</span>
                 </span>
               </button>
 
@@ -3814,7 +3763,7 @@ export default function TontrackDashboard() {
                           : "text-gray-300 hover:bg-white/5"
                       }`}
                     >
-                      <span>{item.id === "inst_lpj" ? "ðŸ’¡" : "🧰"}</span>
+                      <span>{item.id === "inst_lpj" ? "💡" : "🧰"}</span>
                       <span>{item.menuTitle}</span>
                     </button>
                   ))}
@@ -3842,7 +3791,7 @@ export default function TontrackDashboard() {
                     sidebarOpen ? "md:hidden" : "md:inline"
                   }`}
                 >
-                  🔋
+                  🔌
                 </span>
 
                 <span
@@ -3851,10 +3800,10 @@ export default function TontrackDashboard() {
                   } ${sidebarOpen ? "md:flex" : "md:hidden"}`}
                 >
                   <span className="flex items-center gap-2 tracking-wide text-left">
-                    <span>🔋</span>
+                    <span>🔌</span>
                     <span>REGU TRANSFORMATOR &amp; GI</span>
                   </span>
-                  <span className="text-[10px] text-purple-300">{openMenus.TRAFO ? "â–¼" : "▶"}</span>
+                  <span className="text-[10px] text-purple-300">{openMenus.TRAFO ? "▼" : "▶"}</span>
                 </span>
               </button>
 
@@ -3880,10 +3829,10 @@ export default function TontrackDashboard() {
                     }`}
                   >
                     <span className="flex items-center gap-2">
-                      <span>ðŸ“…</span>
+                      <span>📅</span>
                       <span>1. Checklist Bulanan</span>
                     </span>
-                    <span className="text-[10px]">{trafoTab === "BULANAN" ? "â–¼" : "▶"}</span>
+                    <span className="text-[10px]">{trafoTab === "BULANAN" ? "▼" : "▶"}</span>
                   </button>
 
                   {trafoTab === "BULANAN" && (
@@ -3898,7 +3847,7 @@ export default function TontrackDashboard() {
                               : "text-gray-300 hover:bg-white/5"
                           }`}
                         >
-                          <span>â€¢</span>
+                          <span>•</span>
                           <span>{item.menuTitle}</span>
                         </button>
                       ))}
@@ -3921,10 +3870,10 @@ export default function TontrackDashboard() {
                     }`}
                   >
                     <span className="flex items-center gap-2">
-                      <span>ðŸ“†</span>
+                      <span>📆</span>
                       <span>2. Checklist Mingguan</span>
                     </span>
-                    <span className="text-[10px]">{trafoTab === "MINGGUAN" ? "â–¼" : "▶"}</span>
+                    <span className="text-[10px]">{trafoTab === "MINGGUAN" ? "▼" : "▶"}</span>
                   </button>
 
                   {trafoTab === "MINGGUAN" && (
@@ -3939,7 +3888,7 @@ export default function TontrackDashboard() {
                               : "text-gray-300 hover:bg-white/5"
                           }`}
                         >
-                          <span>â€¢</span>
+                          <span>•</span>
                           <span>{item.menuTitle}</span>
                         </button>
                       ))}
@@ -4238,7 +4187,7 @@ export default function TontrackDashboard() {
                     {meta.savedAt
                       ? `Terakhir disimpan: ${new Date(meta.savedAt).toLocaleString("id-ID")}`
                       : hasDateRange
-                      ? `Periode ${rangeDisplayLabel} â€” klik Simpan agar masuk arsip.`
+                      ? `Periode ${rangeDisplayLabel} — klik Simpan agar masuk arsip.`
                       : "Pilih tanggal dulu agar checklist masuk arsip."}
                   </span>
                   <button
@@ -4292,73 +4241,6 @@ export default function TontrackDashboard() {
           </section>
         </main>
       </div>
-      {showAccessLogs && currentUser?.role === "ADMIN" && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="bg-white rounded-xl shadow-xl border border-gray-200 w-full max-w-3xl max-h-[80vh] flex flex-col">
-            <div className="flex items-center justify-between px-5 py-3 border-b border-gray-200">
-              <div>
-                <h2 className="text-base font-bold text-[#14532D]">Riwayat Akses Web (Admin Only)</h2>
-                <p className="text-xs text-gray-500">50 aktivitas login terbaru - Waktu Indonesia Tengah (WITA)</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={loadAccessLogs}
-                  className="px-2.5 py-1 text-xs font-semibold rounded border border-gray-300 text-gray-700 hover:bg-gray-100"
-                >
-                  Refresh
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowAccessLogs(false)}
-                  className="px-2.5 py-1 text-xs font-bold rounded bg-[#166534] text-white hover:bg-[#14532D]"
-                >
-                  Tutup
-                </button>
-              </div>
-            </div>
-
-            <div className="overflow-auto p-4">
-              {loadingLogs ? (
-                <p className="text-sm text-gray-500 text-center py-8">Memuat data riwayat akses...</p>
-              ) : accessLogs.length === 0 ? (
-                <p className="text-sm text-gray-500 text-center py-8">Belum ada riwayat akses tercatat.</p>
-              ) : (
-                <table className="w-full text-xs border-collapse">
-                  <thead>
-                    <tr className="bg-[#ECFDF3] text-[#14532D] border-b border-[#BBF7D0]">
-                      <th className="py-2 px-3 text-left font-bold">No</th>
-                      <th className="py-2 px-3 text-left font-bold">Nama / Regu</th>
-                      <th className="py-2 px-3 text-left font-bold">Username</th>
-                      <th className="py-2 px-3 text-left font-bold">Jam Akses (WITA)</th>
-                      <th className="py-2 px-3 text-left font-bold">Perangkat</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {accessLogs.map((log: any, idx: number) => (
-                      <tr key={log.id ?? idx} className="border-b border-gray-100 hover:bg-gray-50">
-                        <td className="py-2 px-3 text-gray-600">{idx + 1}</td>
-                        <td className="py-2 px-3 font-semibold text-gray-800">{log.name}</td>
-                        <td className="py-2 px-3 text-gray-600">{log.username}</td>
-                        <td className="py-2 px-3 text-gray-700 whitespace-nowrap">
-                          {new Date(log.accessed_at).toLocaleString("id-ID", {
-                            timeZone: "Asia/Makassar",
-                            dateStyle: "medium",
-                            timeStyle: "short",
-                          })}
-                        </td>
-                        <td className="py-2 px-3 text-gray-500 max-w-[200px] truncate" title={log.device}>
-                          {log.device || "-"}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
