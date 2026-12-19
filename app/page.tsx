@@ -2196,12 +2196,12 @@ export default function TontrackDashboard() {
 
     return (
       <div className="print-top">
-        <div className="flex items-center justify-between pl-2 pr-3 sm:pl-3 sm:pr-4 pt-0.5 pb-0 -mt-1 gap-3 print:pt-0 print:pb-0 print:mt-0 print:px-2">
+        <div className="flex items-center justify-between pl-2 pr-3 sm:pl-3 sm:pr-4 pt-0.5 pb-0 -mt-1 gap-3 print:pt-1.5 print:pb-0.5 print:mt-0 print:px-2">
           <div className="flex items-center gap-2.5 print:gap-2 print:translate-y-1 min-w-0">
             <img
               src="/logo-tonasa.jpg"
               alt="Logo PT Semen Tonasa"
-              className="w-28 h-28 sm:w-32 sm:h-32 print:w-20 print:h-20 print:-my-2 object-contain shrink-0"
+              className="w-28 h-28 sm:w-32 sm:h-32 print:w-14 print:h-14 print:my-0 object-contain shrink-0"
             />
             <span className="text-[12px] sm:text-[13px] print:text-[13px] font-normal text-gray-800 whitespace-nowrap">
               PT Semen Tonasa
@@ -2240,7 +2240,7 @@ export default function TontrackDashboard() {
           </div>
         </div>
 
-        <div className="text-center font-bold underline text-[17px] sm:text-[19px] print:text-[15px] leading-snug print:leading-tight pt-0 pb-0.5 print:pb-0 px-3 -mt-6 sm:-mt-7 print:-mt-1.5">
+        <div className="text-center font-bold underline text-[17px] sm:text-[19px] print:text-[14px] leading-snug print:leading-tight pt-0 pb-0.5 print:pb-1 px-3 -mt-6 sm:-mt-7 print:mt-0">
           {formTitle}
         </div>
 
@@ -3440,7 +3440,9 @@ export default function TontrackDashboard() {
           
           /* Paksa semua area cetak menjadi putih bersih seperti kertas HVS */
           .print-sheet,
-          .print-sheet *,
+          .print-sheet div,
+          .print-sheet table,
+          .print-sheet tr,
           .print-sheet input,
           .print-sheet select,
           .print-sheet textarea,
@@ -4392,7 +4394,7 @@ export default function TontrackDashboard() {
                   <div className="text-right text-[11px] print:text-[8.5px] font-semibold pr-1 pb-0.5 print:pb-0 leading-none">
                     {FORM_YEAR}
                   </div>
-                  <div className="border-[1.5px] border-black bg-white text-black">
+                  <div className="border-[1.5px] border-black bg-white text-black overflow-hidden print:overflow-visible">
                     {renderFormTop()}
                     {grp.type === "LIGHTNING_ARRESTER"
                       ? renderLightningArresterTable()
