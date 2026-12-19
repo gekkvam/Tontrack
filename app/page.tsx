@@ -1144,6 +1144,28 @@ export default function TontrackDashboard() {
     }
   }, []);
 
+    const [showAccessLogs, setShowAccessLogs] = useState(false);
+  const [accessLogs, setAccessLogs] = useState<any[]>([]);
+  const [loadingLogs, setLoadingLogs] = useState(false);
+
+  const loadAccessLogs = async () => {
+    setLoadingLogs(true);
+    try {
+      const { data, error } = await supabase
+        .from("access_logs")
+        .select("*")
+        .order("accessed_at", { ascending: false })
+        .limit(50);
+      if (!error && data) {
+        setAccessLogs(data);
+      }
+    } catch {
+      // abaikan jika offline
+    } finally {
+      setLoadingLogs(false);
+    }
+  };
+
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     const found = REGU_ACCOUNTS.find(
@@ -4301,7 +4323,7 @@ export default function TontrackDashboard() {
                     </tr>
                   </thead>
                   <tbody>
-                    {accessLogs.map((log, idx) => (
+                    {accessLogs.map((log: any, idx: number) => (
                       <tr key={log.id ?? idx} className="border-b border-gray-100 hover:bg-gray-50">
                         <td className="py-2 px-3 text-gray-600">{idx + 1}</td>
                         <td className="py-2 px-3 font-semibold text-gray-800">{log.name}</td>
