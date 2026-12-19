@@ -4258,6 +4258,73 @@ export default function TontrackDashboard() {
           </section>
         </main>
       </div>
+      {showAccessLogs && currentUser?.role === "ADMIN" && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <div className="bg-white rounded-xl shadow-xl border border-gray-200 w-full max-w-3xl max-h-[80vh] flex flex-col">
+            <div className="flex items-center justify-between px-5 py-3 border-b border-gray-200">
+              <div>
+                <h2 className="text-base font-bold text-[#14532D]">Riwayat Akses Web (Admin Only)</h2>
+                <p className="text-xs text-gray-500">50 aktivitas login terbaru — Waktu Indonesia Tengah (WITA)</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={loadAccessLogs}
+                  className="px-2.5 py-1 text-xs font-semibold rounded border border-gray-300 text-gray-700 hover:bg-gray-100"
+                >
+                  Refresh
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowAccessLogs(false)}
+                  className="px-2.5 py-1 text-xs font-bold rounded bg-[#166534] text-white hover:bg-[#14532D]"
+                >
+                  Tutup
+                </button>
+              </div>
+            </div>
+
+            <div className="overflow-auto p-4">
+              {loadingLogs ? (
+                <p className="text-sm text-gray-500 text-center py-8">Memuat data riwayat akses...</p>
+              ) : accessLogs.length === 0 ? (
+                <p className="text-sm text-gray-500 text-center py-8">Belum ada riwayat akses tercatat.</p>
+              ) : (
+                <table className="w-full text-xs border-collapse">
+                  <thead>
+                    <tr className="bg-[#ECFDF3] text-[#14532D] border-b border-[#BBF7D0]">
+                      <th className="py-2 px-3 text-left font-bold">No</th>
+                      <th className="py-2 px-3 text-left font-bold">Nama / Regu</th>
+                      <th className="py-2 px-3 text-left font-bold">Username</th>
+                      <th className="py-2 px-3 text-left font-bold">Jam Akses (WITA)</th>
+                      <th className="py-2 px-3 text-left font-bold">Perangkat</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {accessLogs.map((log, idx) => (
+                      <tr key={log.id ?? idx} className="border-b border-gray-100 hover:bg-gray-50">
+                        <td className="py-2 px-3 text-gray-600">{idx + 1}</td>
+                        <td className="py-2 px-3 font-semibold text-gray-800">{log.name}</td>
+                        <td className="py-2 px-3 text-gray-600">{log.username}</td>
+                        <td className="py-2 px-3 text-gray-700 whitespace-nowrap">
+                          {new Date(log.accessed_at).toLocaleString("id-ID", {
+                            timeZone: "Asia/Makassar",
+                            dateStyle: "medium",
+                            timeStyle: "short",
+                          })}
+                        </td>
+                        <td className="py-2 px-3 text-gray-500 max-w-[200px] truncate" title={log.device}>
+                          {log.device || "-"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
