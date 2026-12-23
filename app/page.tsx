@@ -1590,6 +1590,52 @@ export default function TontrackDashboard() {
     },
     [effectiveSheetId, createDefaultMeta]
   );
+  const [isEditing, setIsEditing] = useState(true);
+
+  const handleDeleteSheet = useCallback(async () => {
+    const ok = window.confirm(
+      `Yakin ingin menghapus seluruh data form "${sheet.label}" untuk tanggal ${dayDateLabel || effectiveSheetId}? Data yang dihapus tidak bisa dikembalikan.`
+    );
+    if (!ok) return;
+
+    setSyncStatus("Menghapus...");
+
+    // 1. Hapus semua record item di Supabase untuk sheet_id ini
+    const { error: recErr } = await supabase
+      .from("checklist_records")
+      .delete()
+      .eq("sheet_id", effectiveSheetId);
+
+    // 2. Hapus metadata (tanggal, inspector, catatan, dll) di Supabase
+    const { error: metaErr } = await supabase
+      .from("checklist_meta")
+      .delete()
+      .eq("sheet_id", effectiveSheetId);
+
+    if (recErr || metaErr) {
+      setSyncStatus("Gagal Hapus");
+      alert("Gagal menghapus data dari Supabase. Coba lagi.");
+      return;
+    }
+
+    // 3. Bersihkan state lokal agar tampilan form langsung kosong
+    const nextRecords = { ...recordsRef.current };
+    Object.keys(nextRecords).forEach((key) => {
+      if (key.startsWith(`${effectiveSheetId}::`)) {
+        delete nextRecords[key];
+      }
+    });
+    recordsRef.current = nextRecords;
+    setRecords(nextRecords);
+
+    const nextMetaMap = { ...metaRef.current };
+    delete nextMetaMap[effectiveSheetId];
+    metaRef.current = nextMetaMap;
+    setMetaMap(nextMetaMap);
+
+    setSyncStatus("Data Dihapus ✓");
+    setIsEditing(true);
+  }, [effectiveSheetId, sheet.label, dayDateLabel]);
 
   const updateColDate = useCallback(
     async (areaKey: string, value: string) => {
