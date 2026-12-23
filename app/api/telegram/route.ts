@@ -30,16 +30,16 @@ export async function POST(req: Request) {
       }) + " WITA";
 
     const message = [
-      "🚨 *PERINGATAN ANOMALI (STATUS POOR / X)*",
+      "🚨 PERINGATAN ANOMALI (STATUS POOR / X)",
       "",
-      `• *Regu:* ${regu || "-"}`,
-      `• *Checklist:* ${menuTitle || "-"}`,
-      `• *Lembar:* ${sheetLabel || "-"}`,
-      `• *Unit / Titik:* ${itemLabel || "-"}`,
-      `• *Tanggal Form:* ${tanggal || "-"}`,
-      `• *Inspector / User:* ${inspector || "-"}`,
-      catatan ? `• *Catatan:* ${catatan}` : "",
-      `• *Waktu Input:* ${waktuWita}`,
+      `• Regu: ${regu || "-"}`,
+      `• Checklist: ${menuTitle || "-"}`,
+      `• Lembar: ${sheetLabel || "-"}`,
+      `• Unit / Titik: ${itemLabel || "-"}`,
+      `• Tanggal Form: ${tanggal || "-"}`,
+      `• Inspector / User: ${inspector || "-"}`,
+      catatan ? `• Catatan: ${catatan}` : "",
+      `• Waktu Input: ${waktuWita}`,
     ]
       .filter(Boolean)
       .join("\n");
@@ -52,7 +52,6 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           chat_id: chatId,
           text: message,
-          parse_mode: "Markdown",
         }),
       }
     );
