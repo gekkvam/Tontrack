@@ -1524,6 +1524,7 @@ export default function TontrackDashboard() {
     async (unitCode: string, updater: (prev: RecordPayload) => RecordPayload) => {
       const rKey = `${effectiveSheetId}::${unitCode}`;
       const prevPayload = recordsRef.current[rKey] || emptyRecord();
+      const prevPoor = new Set(extractPoorItems(prevPayload));
       const nextPayload = updater(prevPayload);
 
       recordsRef.current = { ...recordsRef.current, [rKey]: nextPayload };
@@ -1544,7 +1545,7 @@ export default function TontrackDashboard() {
 
       // Kirim notifikasi Telegram jika ada status BARU yang berubah menjadi POOR (X)
       if (!error) {
-        const prevPoor = new Set(extractPoorItems(prevPayload));
+        
         const newPoor = extractPoorItems(nextPayload).filter((item) => !prevPoor.has(item));
 
         if (newPoor.length > 0) {
