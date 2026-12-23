@@ -1516,7 +1516,7 @@ export default function TontrackDashboard() {
     }
     loadSupabase();
   }, []);
-    const currentReguKey = reguGroupKey(grp.regu);
+  const currentReguKey = reguGroupKey(grp.regu);
 
   const currentReguLabel = REGU_LABEL[currentReguKey] || currentReguKey;
 
@@ -1545,7 +1545,6 @@ export default function TontrackDashboard() {
 
       // Kirim notifikasi Telegram jika ada status BARU yang berubah menjadi POOR (X)
       if (!error) {
-        
         const newPoor = extractPoorItems(nextPayload).filter((item) => !prevPoor.has(item));
 
         if (newPoor.length > 0) {
@@ -1590,6 +1589,7 @@ export default function TontrackDashboard() {
     },
     [effectiveSheetId, createDefaultMeta]
   );
+
   const [isEditing, setIsEditing] = useState(true);
 
   const handleDeleteSheet = useCallback(async () => {
@@ -4482,9 +4482,35 @@ export default function TontrackDashboard() {
                       ? `Periode ${rangeDisplayLabel} — klik Simpan agar masuk arsip.`
                       : "Pilih tanggal dulu agar checklist masuk arsip."}
                   </span>
+
                   <button
                     type="button"
-                    onClick={handleSaveSheet}
+                    onClick={() => setIsEditing(true)}
+                    title="Edit isi form checklist ini"
+                    className={`px-3 py-1.5 text-xs font-bold text-white rounded cursor-pointer whitespace-nowrap transition ${
+                      isEditing
+                        ? "bg-amber-600 hover:bg-amber-700"
+                        : "bg-blue-600 hover:bg-blue-700"
+                    }`}
+                  >
+                    ✏️ Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleDeleteSheet}
+                    title="Hapus seluruh data form checklist ini dari database"
+                    className="px-3 py-1.5 text-xs font-bold bg-red-600 hover:bg-red-700 text-white rounded cursor-pointer whitespace-nowrap transition"
+                  >
+                    🗑️ Hapus
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await handleSaveSheet();
+                      if (hasDateRange) setIsEditing(false);
+                    }}
                     className="px-3 py-1.5 text-xs font-bold bg-[#198754] hover:bg-emerald-700 text-white rounded cursor-pointer whitespace-nowrap"
                   >
                     &#128190; Simpan
@@ -4507,7 +4533,11 @@ export default function TontrackDashboard() {
                   <div className="text-right text-[11px] print:text-[8.5px] font-semibold pr-1 pb-0.5 print:pb-0 leading-none">
                     {FORM_YEAR}
                   </div>
-                  <div className="border-[1.5px] border-black bg-white text-black overflow-hidden print:overflow-visible">
+                  <div
+                    className={`border-[1.5px] border-black bg-white text-black overflow-hidden print:overflow-visible ${
+                      !isEditing ? "pointer-events-none opacity-95 print:opacity-100" : ""
+                    }`}
+                  >
                     {renderFormTop()}
                     {grp.type === "LIGHTNING_ARRESTER"
                       ? renderLightningArresterTable()
