@@ -796,6 +796,26 @@ const countFilled = (rec: RecordPayload): number => {
   return n;
 };
 
+// Tambahkan helper ini di dekat countFilled
+const extractPoorItems = (rec: RecordPayload): string[] => {
+  const poor: string[] = [];
+  Object.entries(rec.cond || {}).forEach(([k, v]) => {
+    if (v === "X") poor.push(`Kondisi #${k}`);
+  });
+  (rec.weeks || []).forEach((v, i) => {
+    if (v === "X") poor.push(`Minggu W${i + 1}`);
+  });
+  Object.entries(rec.trafo || {}).forEach(([k, v]) => {
+    if (v === "X") poor.push(k === "condition" ? "Condition" : k);
+  });
+  Object.entries(rec.thermo || {}).forEach(([k, cell]) => {
+    if (cell?.cond === "X") {
+      poor.push(`${k}${cell.temp ? ` (${cell.temp}°C)` : ""}`);
+    }
+  });
+  return poor;
+};
+
 // Bulanan & Mingguan Trafo digabung dalam satu regu "TRAFO"
 const reguGroupKey = (regu: string) =>
   regu === "TRAFO_BULANAN" || regu === "TRAFO_MINGGUAN" ? "TRAFO" : regu;
@@ -1496,11 +1516,15 @@ export default function TontrackDashboard() {
     }
     loadSupabase();
   }, []);
+    const currentReguKey = reguGroupKey(grp.regu);
+
+  const currentReguLabel = REGU_LABEL[currentReguKey] || currentReguKey;
 
   const updateRecord = useCallback(
     async (unitCode: string, updater: (prev: RecordPayload) => RecordPayload) => {
       const rKey = `${effectiveSheetId}::${unitCode}`;
-      const nextPayload = updater(recordsRef.current[rKey] || emptyRecord());
+      const prevPayload = recordsRef.current[rKey] || emptyRecord();
+      const nextPayload = updater(prevPayload);
 
       recordsRef.current = { ...recordsRef.current, [rKey]: nextPayload };
       setRecords(recordsRef.current);
@@ -1517,8 +1541,33 @@ export default function TontrackDashboard() {
       });
 
       setSyncStatus(error ? "Gagal Simpan" : "Tersimpan ✓");
+
+      // Kirim notifikasi Telegram jika ada status BARU yang berubah menjadi POOR (X)
+      if (!error) {
+        const prevPoor = new Set(extractPoorItems(prevPayload));
+        const newPoor = extractPoorItems(nextPayload).filter((item) => !prevPoor.has(item));
+
+        if (newPoor.length > 0) {
+          const currentMeta = metaRef.current[effectiveSheetId];
+          fetch("/api/telegram", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              regu: currentReguLabel,
+              menuTitle: grp.menuTitle,
+              sheetLabel: sheet.label,
+              itemLabel: `${unitCode} — ${newPoor.join(", ")}`,
+              tanggal: dayDateLabel || currentMeta?.dayDate || "-",
+              inspector: currentMeta?.inspector || currentUser?.name || "-",
+              catatan: currentMeta?.notes || "",
+            }),
+          }).catch(() => {
+            // abaikan error notif agar penyimpanan checklist tetap lancar
+          });
+        }
+      }
     },
-    [effectiveSheetId, grp.id]
+    [effectiveSheetId, grp.id, grp.menuTitle, currentReguLabel, sheet.label, dayDateLabel, currentUser]
   );
 
   const updateMeta = useCallback(
@@ -1589,8 +1638,6 @@ export default function TontrackDashboard() {
   };
 
   // Arsip hanya menampilkan checklist milik regu yang sedang dibuka
-  const currentReguKey = reguGroupKey(grp.regu);
-  const currentReguLabel = REGU_LABEL[currentReguKey] || currentReguKey;
 
   const archiveEntries = useMemo<ArchiveEntry[]>(() => {
     const map = new Map<string, ArchiveEntry>();
